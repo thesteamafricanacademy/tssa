@@ -114,7 +114,6 @@
       </a>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-outline" onclick="toggleComposer()">+ Post Report / Photo</button>
         <a href="index.html" class="home-btn">← Home</a>
       </div>
     </div>
@@ -142,57 +141,14 @@
       </div>
     </div>
 
-    <!-- INTERACTIVE REPORT & PHOTO POSTING COMPOSER -->
-    <section id="composer-panel" class="composer-panel" aria-label="Post a Report or Event Photo">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-        <h2 style="font-size: 1.2rem; font-weight: 800;">Publish a Report, Announcement, or Event Photo</h2>
-        <button type="button" class="btn btn-soft" onclick="toggleComposer()" style="padding: 6px 12px;">✕</button>
-      </div>
-
-      <form onsubmit="addMediaPost(event)">
-        <div class="composer-grid">
-          <div>
-            <label style="display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px;">Headline / Title *</label>
-            <input type="text" id="post-title" class="input-field" required placeholder="e.g., Annual Academic Retreat Report" />
-          </div>
-          <div>
-            <label style="display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px;">Category *</label>
-            <select id="post-category" class="select-field">
-              <option value="News & Announcements">News &amp; Announcements</option>
-              <option value="Event Gallery">Event Gallery</option>
-              <option value="Blogs">Blogs</option>
-              <option value="Podcast">Podcast</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="composer-grid">
-          <div>
-            <label style="display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px;">Attach Photo or Poster (from your device)</label>
-            <input type="file" id="post-photo-file" accept="image/*" class="input-field" />
-          </div>
-          <div>
-            <label style="display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px;">External Link (Optional: Podcast / PDF Report)</label>
-            <input type="url" id="post-link" class="input-field" placeholder="https://..." />
-          </div>
-        </div>
-
-        <div style="margin-bottom: 14px;">
-          <label style="display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px;">Report Summary / Description *</label>
-          <textarea id="post-summary" rows="3" class="textarea-field" required placeholder="Write your event report, announcement details, or blog summary..."></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-blue">Add Post to Page</button>
-      </form>
-    </section>
-
+    
     <!-- MEDIA FEED -->
     <div id="media-grid" class="media-grid"></div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div><strong style="color: var(--brand-blue);">THE STEAM AFRICAN ACADEMY</strong> • Media &amp; Newsroom</div>
+      <div><strong style="color: var(--brand-blue);">THE STEAM AFRICAN ACADEMY</strong> | Media &amp; Newsroom</div>
       <a href="index.html" style="color: var(--brand-blue); font-weight: 600;">Return to Home</a>
     </div>
   </footer>
@@ -201,40 +157,23 @@
     // PERMANENT POSTS LIST — ADD PHOTO FILENAMES (e.g., "event-photo.jpg") IN THIS FOLDER
     const INITIAL_MEDIA_POSTS = [
       {
-        title: "Launch of The Steam African Academy & 2026 Tutorial Intake",
-        category: "News & Announcements",
+        title: "Launch of The Steam African Academy",
+        category: "News",
         date: "December 2026",
-        photoUrl: "",
+        photoUrl: "academy-tutor.jpg",
         summary: "We are pleased to open tutorial registrations across Primary School (Grades 4–7), High School (Grades 8–12), and four University faculties.",
         linkUrl: "tutorials.html",
         linkLabel: "Explore Tutorials"
       },
+      
       {
-        title: "Highlights: Contemporary Feminism Seminar & Community Discussion",
-        category: "Event Gallery",
-        date: "October 2026",
-        photoUrl: "",
-        summary: "Photo highlights and key takeaways from our inaugural session bringing together students, scholars, and community voices.",
-        linkUrl: "https://youtube.com/@thesteamwebinars",
-        linkLabel: "Watch Session Highlight"
-      },
-      {
-        title: "Why Accessible Academic Spaces Matter for First-Generation Scholars",
-        category: "Blogs",
-        date: "November 2026",
-        photoUrl: "",
-        summary: "Reflections on building supportive study communities, peer mentorship, and open dialogue beyond the lecture hall.",
-        linkUrl: "",
-        linkLabel: ""
-      },
-      {
-        title: "The Steam Conversations Podcast — Episode 1",
-        category: "Podcast",
+        title: "How Social Media Shapes the Brain and Social Well-Being",
+        category: "Webinar", //news / gallery / podact / webinar
         date: "November 2026",
         photoUrl: "",
         summary: "An audio conversation with educators and student leaders on research culture, study habits, and interdisciplinary thinking.",
-        linkUrl: "https://youtube.com/@thesteamwebinars",
-        linkLabel: "Listen / Watch Episode"
+        linkUrl: "https://youtube.com/@thesteamwebinars", //youtube link
+        linkLabel: "Watch" //watch episode for a podcast
       }
     ];
 
