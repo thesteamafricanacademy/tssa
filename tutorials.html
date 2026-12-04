@@ -193,8 +193,8 @@
       </a>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-green" onclick="openJoinModal()">Join Tutorials (R100 Reg.)</button>
-        <a href="index.html" class="home-btn">← Home</a>
+        <button type="button" class="btn btn-green" onclick="openJoinModal()">Join Tutorials (R100 Registration)</button>
+        <a href="index.html" class="home-btn">Home</a>
       </div>
     </div>
   </header>
@@ -204,7 +204,7 @@
     <div class="container">
       <span class="page-eyebrow">Academic Support</span>
       <h1>Tutorials, Study Guides &amp; Notes</h1>
-      <p>Select your education level, choose your grade or university faculty, and access live tutorial sessions, downloadable study guides, revision notes, and free YouTube recordings.</p>
+      <p>Select your education level, choose your grade or university faculty, and join tutorial sessions, download study guides, revision notes, and free recordings.</p>
     </div>
   </section>
 
@@ -239,17 +239,6 @@
       <button type="button" class="res-btn" data-res="notes" onclick="selectResource('notes', this)">Notes</button>
     </div>
 
-    <!-- FREE YOUTUBE RECORDINGS BANNER -->
-    <div class="youtube-banner">
-      <div>
-        <strong style="display: block; font-size: 1rem;">Free Lesson Recordings on YouTube</strong>
-        <span style="font-size: 0.9rem; color: var(--text-muted);">Watch free recorded explanations and sample lessons before booking live classes or guides.</span>
-      </div>
-      <a href="https://youtube.com/@thesteamwebinars" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-        Watch Free on YouTube →
-      </a>
-    </div>
-
     <!-- CURRENT SELECTION HEADING -->
     <div id="selection-summary" style="margin-bottom: 18px; font-weight: 700; color: var(--text-main);"></div>
 
@@ -263,13 +252,13 @@
       <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px;">
         <div>
           <span class="badge badge-green">Student Registration</span>
-          <h2 id="join-modal-title" style="font-size: 1.4rem; font-weight: 800; margin-top: 6px;">Join Tutorial Sessions</h2>
+          <h2 id="join-modal-title" style="font-size: 1.4rem; font-weight: 800; margin-top: 6px;">Join Tutorials</h2>
         </div>
         <button type="button" class="btn btn-soft" onclick="closeJoinModal()" style="padding: 6px 12px;">✕</button>
       </div>
 
       <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 18px;">
-        Complete your student registration details below. Submitting this form proceeds to Paystack to pay the mandatory <strong>R100 once-off general registration fee</strong>.
+        Complete your student registration details below. Submitting this form proceeds to Paystack to pay the mandatory <strong>R100 once-off registration fee</strong>.
       </p>
 
       <form id="tutorial-join-form" onsubmit="handleJoinSubmit(event)">
@@ -291,20 +280,20 @@
         <div class="form-group">
           <label for="reg-level">Education Level *</label>
           <select id="reg-level" class="select-field" required>
-            <option value="Primary School (Grades 4–7)">Primary School (Grades 4–7)</option>
-            <option value="High School (Grades 8–12)">High School (Grades 8–12)</option>
+            <option value="Primary School">Primary School </option>
+            <option value="High School">High School</option>
             <option value="University">University</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label for="reg-detail">Grade or University Faculty &amp; Subjects/Modules *</label>
-          <input type="text" id="reg-detail" class="input-field" required placeholder="e.g., Grade 12 Mathematics & English / Humanities (HENA031)" />
+          <label for="reg-detail">Grade or Faculty &amp; Subjects/Modules *</label>
+          <input type="text" id="reg-detail" class="input-field" required placeholder="e.g., Grade 12 Mathematics / Humanities (HENA031)" />
         </div>
 
         <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px;">
           <button type="submit" class="btn btn-green" style="flex: 1;">
-            Register &amp; Pay R100 via Paystack →
+            Register &amp; Pay R100
           </button>
           <button type="button" class="btn btn-soft" onclick="closeJoinModal()">Cancel</button>
         </div>
@@ -314,7 +303,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div><strong style="color: var(--brand-blue);">THE STEAM AFRICAN ACADEMY</strong> • Tutorials</div>
+      <div><strong style="color: var(--brand-blue);">THE STEAM AFRICAN ACADEMY</strong>Tutorials</div>
       <a href="index.html" style="color: var(--brand-blue); font-weight: 600;">Return to Home</a>
     </div>
   </footer>
@@ -340,35 +329,26 @@
       {
         tier: "university",
         division: "Humanities",
-        type: "sessions",
+        type: "Tutorial",
         title: "English Literature & Critical Essay Writing Live Tutorial",
-        meta: "Weekly Online Session • Live Q&A",
-        description: "Interactive small-group session covering close reading, thesis structuring, and exam essay preparation.",
-        price: "R80 / session",
+        meta: "Wekly Online Session",
+        description: "Interactive session covering close reading, thesis structuring, and exam essay preparation.",
+        price: "R50 / session",
         paystackUrl: PAYSTACK_LINKS.defaultSessionCheckout,
         youtubeUrl: "https://youtube.com/@thesteamwebinars"
       },
       {
-        tier: "university",
-        division: "Humanities",
-        type: "guides",
-        title: "Grammar, Syntax & Academic Writing Study Guide (PDF)",
-        meta: "42 Pages • Instant Digital Download",
-        description: "Complete step-by-step revision guide with worked examples, practice exercises, and marking rubrics.",
+        tier: "university", // university, primary or high school?
+        division: "Humanities", //insert faculty
+        type: "guides", //tutorial, notes or guide?
+        title: "Academic Writing Study Guide",
+        meta: "_ Pages • Instant Digital Download", //include the number of pages for study guides or notes
+        description: "Complete step-by-step revision guide with examples and practice exercises",
         price: "R60",
         paystackUrl: PAYSTACK_LINKS.defaultGuideCheckout
-      },
-      {
-        tier: "university",
-        division: "Humanities",
-        type: "notes",
-        title: "Literary Theory & Textual Analysis Summary Notes (PDF)",
-        meta: "18 Pages • Quick Exam Reference",
-        description: "Concise lecture summaries covering key theoretical frameworks, definitions, and essay outlines.",
-        price: "R35",
-        paystackUrl: PAYSTACK_LINKS.defaultNotesCheckout
-      },
+      }, //include the comma at the end
 
+      
       // University - Science & Agriculture
       {
         tier: "university",
@@ -385,13 +365,14 @@
         tier: "university",
         division: "Science & Agriculture",
         type: "guides",
-        title: "Laboratory Report & Scientific Data Analysis Guide (PDF)",
+        title: "Laboratory Report & Scientific Data Analysis Guide",
         meta: "30 Pages • Instant Digital Download",
         description: "Structured guide to writing clear lab reports, formatting tables, and interpreting experimental results.",
         price: "R55",
         paystackUrl: PAYSTACK_LINKS.defaultGuideCheckout
       },
 
+      
       // University - Management & Law
       {
         tier: "university",
@@ -440,49 +421,14 @@
 
       // High School
       {
-        tier: "highschool",
-        division: "Grade 12",
-        type: "sessions",
-        title: "Matric English Home & First Additional Language Exam Prep",
-        meta: "Live Group Tutorial",
-        description: "Focused preparation on Paper 1 comprehension/language and Paper 2 literature essay questions.",
-        price: "R70 / session",
-        paystackUrl: PAYSTACK_LINKS.defaultSessionCheckout,
-        youtubeUrl: "https://youtube.com/@thesteamwebinars"
+        
       },
-      {
-        tier: "highschool",
-        division: "Grade 12",
-        type: "guides",
-        title: "Grade 12 Mathematics Paper 1 & 2 Revision Guide (PDF)",
-        meta: "50 Pages • Past Paper Solutions",
-        description: "Step-by-step solutions across functions, calculus, trigonometry, and Euclidean geometry.",
-        price: "R60",
-        paystackUrl: PAYSTACK_LINKS.defaultGuideCheckout
-      },
+      
+    
 
       // Primary School
       {
-        tier: "primary",
-        division: "Grade 7",
-        type: "sessions",
-        title: "Grade 7 Mathematics & English Transition Tutorial",
-        meta: "Supportive Small-Group Class",
-        description: "Builds confidence in fractions, algebra basics, reading comprehension, and structured paragraph writing.",
-        price: "R60 / session",
-        paystackUrl: PAYSTACK_LINKS.defaultSessionCheckout,
-        youtubeUrl: "https://youtube.com/@thesteamwebinars"
       },
-      {
-        tier: "primary",
-        division: "Grade 7",
-        type: "notes",
-        title: "Grade 7 Natural Sciences & Mathematics Summary Notes (PDF)",
-        meta: "20 Pages • Parent & Learner Friendly",
-        description: "Clear, easy-to-follow topic summaries and practice worksheets for term assessments.",
-        price: "R30",
-        paystackUrl: PAYSTACK_LINKS.defaultNotesCheckout
-      }
     ];
 
     let currentTier = "university";
@@ -543,11 +489,11 @@
             <span class="badge badge-warm" style="margin-bottom: 8px;">New Cohort Opening</span>
             <h3 style="font-size: 1.12rem; margin-bottom: 6px;">${currentDivision} — ${resourceLabels[currentResource]}</h3>
             <p style="color: var(--text-muted); font-size: 0.94rem; margin-bottom: 14px;">
-              Materials and live slots for <strong>${currentDivision}</strong> are being updated. Register now using the <strong>Join Tutorials (R100 Reg.)</strong> button to reserve your place or request specific subjects.
+              Materials and live slots for <strong>${currentDivision}</strong> are being updated. Register now to reserve your place or request specific subjects.
             </p>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
               <button type="button" class="btn btn-green" onclick="openJoinModal()">Join &amp; Register (R100)</button>
-              <a href="https://youtube.com/@thesteamwebinars" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Watch Free YouTube Lessons</a>
+              <a href="https://youtube.com/@thesteamwebinars" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Watch YouTube Lessons</a>
             </div>
           </div>
         `;
