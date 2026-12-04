@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutorials | The Steam African Academy</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 28px 0 18px;
+    }
+
+    .tier-btn {
+      padding: 18px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-color);
+      background-color: var(--bg-surface);
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+
+    .tier-btn strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .tier-btn span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .tier-btn.active {
+      border-color: var(--brand-blue);
+      background-color: var(--brand-blue-soft);
+    }
+
+    .tier-btn.active strong {
+      color: var(--brand-blue);
+    }
+
+    .sub-ribbon {
+      margin-bottom: 18px;
+    }
+
+    .resource-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .res-btn {
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text-main);
+    }
+
+    .res-btn.active {
+      background-color: var(--text-main);
+      color: #FFFFFF;
+      border-color: var(--text-main);
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .resource-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .price-tag {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--brand-blue);
+    }
+
+    .youtube-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      margin-bottom: 22px;
+    }
+
+    /* Join Registration Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      max-width: 540px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 720px) {
+      .tier-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FOCUSED HEADER WITH HOME + JOIN BUTTONS -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <svg viewBox="0 0 110 110" width="46" height="46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="The Steam African Academy Logo">
+  <!-- Cobalt Blue Square with Corner Notches -->
+  <path d="M12 12 H88 L98 2 L92 14 V88 H22 L12 98 V88 H12 V12 Z" fill="#3D63FF"/>
+  <!-- White Crescent / Semicircle Arc in Bottom-Right -->
+  <path d="M36 74 A28 28 0 0 0 76 34 L63 47 A11 11 0 0 1 49 61 Z" fill="#FFFFFF"/>
+  <!-- Stacked Academic Books (Top-Left) -->
+  <g transform="translate(18, 28)">
+    <!-- Book 1 (Top, dark ink cover) -->
+    <polygon points="4,6 22,0 36,5 18,11" fill="#18181B"/>
+    <polygon points="4,6 18,11 18,16 4,11" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="18,11 36,5 36,10 18,16" fill="#E4E0D8" stroke="#18181B" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- Book 2 -->
+    <polygon points="2,14 17,19 17,24 2,19" fill="#18181B"/>
+    <polygon points="17,19 35,13 35,18 17,24" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- Book 3 -->
+    <polygon points="4,22 19,27 19,32 4,27" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="19,27 37,21 37,26 19,32" fill="#18181B"/>
+    <!-- Book 4 (Bottom) -->
+    <polygon points="2,30 17,35 17,40 2,35" fill="#18181B"/>
+    <polygon points="17,35 35,29 35,34 17,40" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6" stroke-linejoin="round"/>
+  </g>
+</svg>
+        <div class="brand-text">
+          <span class="brand-sub">The Steam</span>
+          <span class="brand-title">AFRICAN ACADEMY</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-green" onclick="openJoinModal()">Join Tutorials (R100 Reg.)</button>
+        <a href="index.html" class="home-btn">← Home</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <section class="page-banner">
+    <div class="container">
+      <span class="page-eyebrow">Academic Support</span>
+      <h1>Tutorials, Study Guides &amp; Notes</h1>
+      <p>Select your education level, choose your grade or university faculty, and access live tutorial sessions, downloadable study guides, revision notes, and free YouTube recordings.</p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+
+    <!-- STEP 1: EDUCATION LEVEL BUTTONS -->
+    <div class="tier-grid" role="tablist" aria-label="Education Level">
+      <button type="button" class="tier-btn" data-tier="primary" onclick="selectTier('primary', this)">
+        <strong>Primary School</strong>
+        <span>Grades 4 to 7</span>
+      </button>
+
+      <button type="button" class="tier-btn" data-tier="highschool" onclick="selectTier('highschool', this)">
+        <strong>High School</strong>
+        <span>Grades 8 to 12</span>
+      </button>
+
+      <button type="button" class="tier-btn active" data-tier="university" onclick="selectTier('university', this)">
+        <strong>University</strong>
+        <span>4 Academic Faculties</span>
+      </button>
+    </div>
+
+    <!-- STEP 2: HORIZONTAL NAVIGATION BAR FOR GRADES OR FACULTIES -->
+    <div id="sub-nav-ribbon" class="ribbon-bar sub-ribbon" aria-label="Grade or Faculty Navigation"></div>
+
+    <!-- STEP 3: RESOURCE BUTTONS (Tutorial Session, Study Guides, Notes) -->
+    <div class="resource-tabs" role="tablist" aria-label="Resource Type">
+      <button type="button" class="res-btn active" data-res="sessions" onclick="selectResource('sessions', this)">Tutorial Sessions</button>
+      <button type="button" class="res-btn" data-res="guides" onclick="selectResource('guides', this)">Study Guides</button>
+      <button type="button" class="res-btn" data-res="notes" onclick="selectResource('notes', this)">Notes</button>
+    </div>
+
+    <!-- FREE YOUTUBE RECORDINGS BANNER -->
+    <div class="youtube-banner">
+      <div>
+        <strong style="display: block; font-size: 1rem;">Free Lesson Recordings on YouTube</strong>
+        <span style="font-size: 0.9rem; color: var(--text-muted);">Watch free recorded explanations and sample lessons before booking live classes or guides.</span>
+      </div>
+      <a href="https://youtube.com/@thesteamwebinars" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+        Watch Free on YouTube →
+      </a>
+    </div>
+
+    <!-- CURRENT SELECTION HEADING -->
+    <div id="selection-summary" style="margin-bottom: 18px; font-weight: 700; color: var(--text-main);"></div>
+
+    <!-- RESOURCE CARDS -->
+    <div id="resource-items-grid" class="items-grid"></div>
+  </main>
+
+  <!-- JOIN TUTORIALS REGISTRATION MODAL (Leads to R100 Paystack General Registration Fee) -->
+  <div id="join-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="join-modal-title">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px;">
+        <div>
+          <span class="badge badge-green">Student Registration</span>
+          <h2 id="join-modal-title" style="font-size: 1.4rem; font-weight: 800; margin-top: 6px;">Join Tutorial Sessions</h2>
+        </div>
+        <button type="button" class="btn btn-soft" onclick="closeJoinModal()" style="padding: 6px 12px;">✕</button>
+      </div>
+
+      <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 18px;">
+        Complete your student registration details below. Submitting this form proceeds to Paystack to pay the mandatory <strong>R100 once-off general registration fee</strong>.
+      </p>
+
+      <form id="tutorial-join-form" onsubmit="handleJoinSubmit(event)">
+        <div class="form-group">
+          <label for="reg-name">Student Full Name *</label>
+          <input type="text" id="reg-name" class="input-field" required placeholder="e.g., Lerato Mokoena" />
+        </div>
+
+        <div class="form-group">
+          <label for="reg-email">Email Address *</label>
+          <input type="email" id="reg-email" class="input-field" required placeholder="you@example.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="reg-whatsapp">WhatsApp / Phone Number *</label>
+          <input type="tel" id="reg-whatsapp" class="input-field" required placeholder="e.g., 071 234 5678" />
+        </div>
+
+        <div class="form-group">
+          <label for="reg-level">Education Level *</label>
+          <select id="reg-level" class="select-field" required>
+            <option value="Primary School (Grades 4–7)">Primary School (Grades 4–7)</option>
+            <option value="High School (Grades 8–12)">High School (Grades 8–12)</option>
+            <option value="University">University</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-detail">Grade or University Faculty &amp; Subjects/Modules *</label>
+          <input type="text" id="reg-detail" class="input-field" required placeholder="e.g., Grade 12 Mathematics & English / Humanities (HENA031)" />
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px;">
+          <button type="submit" class="btn btn-green" style="flex: 1;">
+            Register &amp; Pay R100 via Paystack →
+          </button>
+          <button type="button" class="btn btn-soft" onclick="closeJoinModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong style="color: var(--brand-blue);">THE STEAM AFRICAN ACADEMY</strong> • Tutorials</div>
+      <a href="index.html" style="color: var(--brand-blue); font-weight: 600;">Return to Home</a>
+    </div>
+  </footer>
+
+  <script>
+    // REPLACE THESE PAYSTACK PLACEHOLDER URLS WITH YOUR LIVE PAYSTACK LINKS
+    const PAYSTACK_LINKS = {
+      generalRegistrationR100: "https://paystack.com/pay/steam-academy-registration-r100",
+      defaultSessionCheckout: "https://paystack.com/pay/steam-academy-tutorial-session",
+      defaultGuideCheckout: "https://paystack.com/pay/steam-academy-study-guide",
+      defaultNotesCheckout: "https://paystack.com/pay/steam-academy-notes"
+    };
+
+    const TIER_DIVISIONS = {
+      primary: ["Grade 4", "Grade 5", "Grade 6", "Grade 7"],
+      highschool: ["Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"],
+      university: ["Humanities", "Science & Agriculture", "Management & Law", "Health Sciences"]
+    };
+
+    // SAMPLE ITEMS — ADD YOUR SPECIFIC SESSIONS, STUDY GUIDES & NOTES PER GRADE/FACULTY
+    const CATALOG = [
+      // University - Humanities
+      {
+        tier: "university",
+        division: "Humanities",
+        type: "sessions",
+        title: "English Literature & Critical Essay Writing Live Tutorial",
+        meta: "Weekly Online Session • Live Q&A",
+        description: "Interactive small-group session covering close reading, thesis structuring, and exam essay preparation.",
+        price: "R80 / session",
+        paystackUrl: PAYSTACK_LINKS.defaultSessionCheckout,
+        youtubeUrl: "https://youtube.com/@thesteamwebinars"
+      },
+      {
+        tier: "university",
+        division: "Humanities",
+        type: "guides",
+        title: "Grammar, Syntax & Academic Writing Study Guide (PDF)",
+        meta: "42 Pages • Instant Digital Download",
+        description: "Complete step-by-step revision guide with worked examples, practice exercises, and marking rubrics.",
+        price: "R60",
+        paystackUrl: PAYSTACK_LINKS.defaultGuideCheckout
+      },
+      {
+        tier: "university",
+        division: "Humanities",
+        type: "notes",
+        title: "Literary Theory & Textual Analysis Summary Notes (PDF)",
+        meta: "18 Pages • Quick Exam Reference",
+        description: "Concise lecture summaries covering key theoretical frameworks, definitions, and essay outlines.",
+        price: "R35",
+        paystackUrl: PAYSTACK_LINKS.defaultNotesCheckout
+      },
+
+      // University - Science & Agriculture
+      {
+        tier: "university",
+        division: "Science & Agriculture",
+        type: "sessions",
+        title: "First-Year Calculus & Quantitative Foundations Live Class",
+        meta: "Live Problem-Solving Tutorial",
+        description: "Guided walkthrough of core differentiation, integration, and scientific problem-solving methods.",
+        price: "R90 / session",
+        paystackUrl: PAYSTACK_LINKS.defaultSessionCheckout,
+        youtubeUrl: "https://youtube.com/@thesteamwebinars"
+      },
+      {
+        tier: "university",
+        division: "Science & Agriculture",
+        type: "guides",
+        title: "Laboratory Report & Scientific Data Analysis Guide (PDF)",
+        meta: "30 Pages • Instant Digital Download",
+        description: "Structured guide to writing clear lab reports, formatting tables, and interpreting experimental results.",
+        price: "R55",
+        paystackUrl: PAYSTACK_LINKS.defaultGuideCheckout
+      },
+
+      // University - Management & Law
+      {
+        tier: "university",
+        division: "Management & Law",
+        type: "sessions",
+        title: "Legal Writing, Case Briefs & Commercial Principles Tutorial",
+        meta: "Live Online Session",
+        description: "Learn how to structure legal problem questions (IRAC method) and summarize case law effectively.",
+        price: "R90 / session",
+        paystackUrl: PAYSTACK_LINKS.defaultSessionCheckout,
+        youtubeUrl: "https://youtube.com/@thesteamwebinars"
+      },
+      {
+        tier: "university",
+        division: "Management & Law",
+        type: "notes",
+        title: "Introduction to Law & Case Summary Pack (PDF)",
+        meta: "22 Pages • Instant Digital Download",
+        description: "High-yield revision notes and case law summaries tailored for semester tests and exams.",
+        price: "R40",
+        paystackUrl: PAYSTACK_LINKS.defaultNotesCheckout
+      },
+
+      // University - Health Sciences
+      {
+        tier: "university",
+        division: "Health Sciences",
+        type: "sessions",
+        title: "Human Anatomy & Physiology Foundations Tutorial",
+        meta: "Live Interactive Session",
+        description: "Clear conceptual breakdown of organ systems, terminology, and structured exam preparation.",
+        price: "R95 / session",
+        paystackUrl: PAYSTACK_LINKS.defaultSessionCheckout,
+        youtubeUrl: "https://youtube.com/@thesteamwebinars"
+      },
+      {
+        tier: "university",
+        division: "Health Sciences",
+        type: "guides",
+        title: "Medical Terminology & Systems Revision Guide (PDF)",
+        meta: "38 Pages • Instant Digital Download",
+        description: "Illustrated revision booklet covering essential terminology, root prefixes, and self-test questions.",
+        price: "R65",
+        paystackUrl: PAYSTACK_LINKS.defaultGuideCheckout
+      },
+
+      // High School
+      {
+        tier: "highschool",
+        division: "Grade 12",
+        type: "sessions",
+        title: "Matric English Home & First Additional Language Exam Prep",
+        meta: "Live Group Tutorial",
+        description: "Focused preparation on Paper 1 comprehension/language and Paper 2 literature essay questions.",
+        price: "R70 / session",
+        paystackUrl: PAYSTACK_LINKS.defaultSessionCheckout,
+        youtubeUrl: "https://youtube.com/@thesteamwebinars"
+      },
+      {
+        tier: "highschool",
+        division: "Grade 12",
+        type: "guides",
+        title: "Grade 12 Mathematics Paper 1 & 2 Revision Guide (PDF)",
+        meta: "50 Pages • Past Paper Solutions",
+        description: "Step-by-step solutions across functions, calculus, trigonometry, and Euclidean geometry.",
+        price: "R60",
+        paystackUrl: PAYSTACK_LINKS.defaultGuideCheckout
+      },
+
+      // Primary School
+      {
+        tier: "primary",
+        division: "Grade 7",
+        type: "sessions",
+        title: "Grade 7 Mathematics & English Transition Tutorial",
+        meta: "Supportive Small-Group Class",
+        description: "Builds confidence in fractions, algebra basics, reading comprehension, and structured paragraph writing.",
+        price: "R60 / session",
+        paystackUrl: PAYSTACK_LINKS.defaultSessionCheckout,
+        youtubeUrl: "https://youtube.com/@thesteamwebinars"
+      },
+      {
+        tier: "primary",
+        division: "Grade 7",
+        type: "notes",
+        title: "Grade 7 Natural Sciences & Mathematics Summary Notes (PDF)",
+        meta: "20 Pages • Parent & Learner Friendly",
+        description: "Clear, easy-to-follow topic summaries and practice worksheets for term assessments.",
+        price: "R30",
+        paystackUrl: PAYSTACK_LINKS.defaultNotesCheckout
+      }
+    ];
+
+    let currentTier = "university";
+    let currentDivision = "Humanities";
+    let currentResource = "sessions";
+
+    function selectTier(tier, btnEl) {
+      currentTier = tier;
+      currentDivision = TIER_DIVISIONS[tier][0];
+      document.querySelectorAll(".tier-btn").forEach((b) => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderSubRibbon();
+      renderResources();
+    }
+
+    function selectDivision(division) {
+      currentDivision = division;
+      renderSubRibbon();
+      renderResources();
+    }
+
+    function selectResource(resType, btnEl) {
+      currentResource = resType;
+      document.querySelectorAll(".res-btn").forEach((b) => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderResources();
+    }
+
+    function renderSubRibbon() {
+      const ribbonEl = document.getElementById("sub-nav-ribbon");
+      const items = TIER_DIVISIONS[currentTier];
+      ribbonEl.innerHTML = items.map((divName) => `
+        <button type="button" class="ribbon-tab ${divName === currentDivision ? "active" : ""}" onclick="selectDivision('${divName}')">
+          ${divName}
+        </button>
+      `).join("");
+    }
+
+    function renderResources() {
+      const gridEl = document.getElementById("resource-items-grid");
+      const summaryEl = document.getElementById("selection-summary");
+
+      const resourceLabels = {
+        sessions: "Tutorial Sessions",
+        guides: "Study Guides",
+        notes: "Notes"
+      };
+
+      summaryEl.textContent = `${currentDivision} — ${resourceLabels[currentResource]}`;
+
+      const matches = CATALOG.filter(
+        (item) => item.tier === currentTier && item.division === currentDivision && item.type === currentResource
+      );
+
+      if (matches.length === 0) {
+        gridEl.innerHTML = `
+          <div class="card" style="grid-column: 1 / -1;">
+            <span class="badge badge-warm" style="margin-bottom: 8px;">New Cohort Opening</span>
+            <h3 style="font-size: 1.12rem; margin-bottom: 6px;">${currentDivision} — ${resourceLabels[currentResource]}</h3>
+            <p style="color: var(--text-muted); font-size: 0.94rem; margin-bottom: 14px;">
+              Materials and live slots for <strong>${currentDivision}</strong> are being updated. Register now using the <strong>Join Tutorials (R100 Reg.)</strong> button to reserve your place or request specific subjects.
+            </p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-green" onclick="openJoinModal()">Join &amp; Register (R100)</button>
+              <a href="https://youtube.com/@thesteamwebinars" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Watch Free YouTube Lessons</a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      gridEl.innerHTML = matches.map((item) => `
+        <article class="card resource-card">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
+              <span class="badge">${item.division}</span>
+              <span class="price-tag">${item.price}</span>
+            </div>
+            <h3 style="font-size: 1.12rem; font-weight: 700; margin-bottom: 6px;">${item.title}</h3>
+            <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 8px;">${item.meta}</p>
+            <p style="font-size: 0.93rem; color: var(--text-muted);">${item.description}</p>
+          </div>
+
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--border-color);">
+            <a href="${item.paystackUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-blue" style="flex: 1;">
+              ${item.type === "sessions" ? "Book Session (Paystack)" : "Buy & Download (Paystack)"}
+            </a>
+            ${item.youtubeUrl ? `<a href="${item.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-soft">Free Recording</a>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openJoinModal() {
+      document.getElementById("join-modal").classList.add("open");
+    }
+
+    function closeJoinModal() {
+      document.getElementById("join-modal").classList.remove("open");
+    }
+
+    function handleJoinSubmit(event) {
+      event.preventDefault();
+      // Opens your Paystack R100 general registration link after form validation
+      window.open(PAYSTACK_LINKS.generalRegistrationR100, "_blank", "noopener,noreferrer");
+      closeJoinModal();
+    }
+
+    renderSubRibbon();
+    renderResources();
+  </script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Steam African Academy</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .hero-section {
+      padding: 64px 0 56px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: 2.45rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .hero-title span {
+      color: var(--brand-blue);
+    }
+
+    .hero-lead {
+      font-size: 1.06rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .pillar-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .pillar-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .pillar-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--brand-blue);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    .pillars-section {
+      padding: 60px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .section-heading p {
+      color: var(--text-muted);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 22px;
+    }
+
+    .pillar-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 10px 0 8px;
+    }
+
+    .pillar-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .about-band {
+      padding: 56px 0;
+      background-color: var(--bg-muted);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .about-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER WITH CODED LOGO & 5 MAIN BUTTONS -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <svg viewBox="0 0 110 110" width="46" height="46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="The Steam African Academy Logo">
+  <!-- Cobalt Blue Square with Corner Notches -->
+  <path d="M12 12 H88 L98 2 L92 14 V88 H22 L12 98 V88 H12 V12 Z" fill="#3D63FF"/>
+  <!-- White Crescent / Semicircle Arc in Bottom-Right -->
+  <path d="M36 74 A28 28 0 0 0 76 34 L63 47 A11 11 0 0 1 49 61 Z" fill="#FFFFFF"/>
+  <!-- Stacked Academic Books (Top-Left) -->
+  <g transform="translate(18, 28)">
+    <!-- Book 1 (Top, dark ink cover) -->
+    <polygon points="4,6 22,0 36,5 18,11" fill="#18181B"/>
+    <polygon points="4,6 18,11 18,16 4,11" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="18,11 36,5 36,10 18,16" fill="#E4E0D8" stroke="#18181B" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- Book 2 -->
+    <polygon points="2,14 17,19 17,24 2,19" fill="#18181B"/>
+    <polygon points="17,19 35,13 35,18 17,24" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- Book 3 -->
+    <polygon points="4,22 19,27 19,32 4,27" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="19,27 37,21 37,26 19,32" fill="#18181B"/>
+    <!-- Book 4 (Bottom) -->
+    <polygon points="2,30 17,35 17,40 2,35" fill="#18181B"/>
+    <polygon points="17,35 35,29 35,34 17,40" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6" stroke-linejoin="round"/>
+  </g>
+</svg>
+        <div class="brand-text">
+          <span class="brand-sub">The Steam</span>
+          <span class="brand-title">AFRICAN ACADEMY</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="research.html" class="nav-btn">Research / Publications</a>
+        <a href="tutorials.html" class="nav-btn">Tutorials</a>
+        <!-- Update href below to your live Steam Webinars URL -->
+        <a href="https://thesteamwebinars.netlify.app" class="nav-btn nav-btn-primary">Webinars</a>
+        <a href="media.html" class="nav-btn">Media</a>
+        <a href="vacancy.html" class="nav-btn">Vacancy</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION (Leave data-bg-image="" blank for cozy cream background, or link a photo later) -->
+  <section class="hero-section bg-photo-section" data-bg-image="">
+    <div class="container hero-grid">
+      <div>
+        <span class="page-eyebrow">Scholarship • Mentorship • Public Dialogue</span>
+        <h1 class="hero-title">
+          A cozy, grounded home for <span>African scholarship &amp; learning</span>
+        </h1>
+        <p class="hero-lead">
+          The Steam African Academy brings together rigorous research, structured tutorials for school and university students, monthly interdisciplinary webinars, and community storytelling.
+        </p>
+        <div class="hero-actions">
+          <a href="tutorials.html" class="btn btn-blue">Explore Tutorials &amp; Join</a>
+          <a href="research.html" class="btn btn-outline">Browse Publications</a>
+          <a href="https://thesteamwebinars.netlify.app" class="btn btn-soft">Visit The Steam Webinars →</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="hero-card-header">
+          <svg viewBox="0 0 110 110" width="46" height="46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="The Steam African Academy Logo">
+  <!-- Cobalt Blue Square with Corner Notches -->
+  <path d="M12 12 H88 L98 2 L92 14 V88 H22 L12 98 V88 H12 V12 Z" fill="#3D63FF"/>
+  <!-- White Crescent / Semicircle Arc in Bottom-Right -->
+  <path d="M36 74 A28 28 0 0 0 76 34 L63 47 A11 11 0 0 1 49 61 Z" fill="#FFFFFF"/>
+  <!-- Stacked Academic Books (Top-Left) -->
+  <g transform="translate(18, 28)">
+    <!-- Book 1 (Top, dark ink cover) -->
+    <polygon points="4,6 22,0 36,5 18,11" fill="#18181B"/>
+    <polygon points="4,6 18,11 18,16 4,11" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="18,11 36,5 36,10 18,16" fill="#E4E0D8" stroke="#18181B" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- Book 2 -->
+    <polygon points="2,14 17,19 17,24 2,19" fill="#18181B"/>
+    <polygon points="17,19 35,13 35,18 17,24" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- Book 3 -->
+    <polygon points="4,22 19,27 19,32 4,27" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="19,27 37,21 37,26 19,32" fill="#18181B"/>
+    <!-- Book 4 (Bottom) -->
+    <polygon points="2,30 17,35 17,40 2,35" fill="#18181B"/>
+    <polygon points="17,35 35,29 35,34 17,40" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6" stroke-linejoin="round"/>
+  </g>
+</svg>
+          <div>
+            <strong style="display: block; font-size: 1rem;">Five Academic Pillars</strong>
+            <span style="font-size: 0.85rem; color: var(--text-muted);">One connected learning community</span>
+          </div>
+        </div>
+        <ul class="pillar-list">
+          <li><span class="pillar-dot"></span><span><strong>Research / Publications:</strong> Journals, essays, critical reviews, and conference proceedings.</span></li>
+          <li><span class="pillar-dot"></span><span><strong>Tutorials:</strong> Primary (Grades 4–7), High School (Grades 8–12), and University faculties.</span></li>
+          <li><span class="pillar-dot"></span><span><strong>Webinars:</strong> Monthly 1-hour live sessions via The Steam Webinars.</span></li>
+          <li><span class="pillar-dot"></span><span><strong>Media:</strong> Event reports, photo galleries, announcements, blogs, and podcasts.</span></li>
+          <li><span class="pillar-dot"></span><span><strong>Vacancy:</strong> Open roles for tutors, researchers, and academic contributors.</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FIVE CORE PILLARS OVERVIEW -->
+  <section class="pillars-section bg-photo-section" data-bg-image="">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Explore the Academy</h2>
+        <p>Choose a section below to read publications, register for tutorials, join a webinar, or view recent news.</p>
+      </div>
+
+      <div class="cards-grid">
+        <!-- 1. Research / Publications -->
+        <article class="card pillar-card">
+          <div>
+            <span class="badge">01 • Scholarship</span>
+            <h3>Research / Publications</h3>
+            <p>Explore journals, scholarly essays, critical reviews, and conference proceedings written by researchers and emerging scholars.</p>
+          </div>
+          <a href="research.html" class="btn btn-outline">Open Publications →</a>
+        </article>
+
+        <!-- 2. Tutorials -->
+        <article class="card pillar-card">
+          <div>
+            <span class="badge">02 • Learning Support</span>
+            <h3>Tutorials</h3>
+            <p>Structured support for Primary School (Grades 4–7), High School (Grades 8–12), and University faculties with study guides, notes, live classes, and free YouTube lessons.</p>
+          </div>
+          <a href="tutorials.html" class="btn btn-blue">Go to Tutorials →</a>
+        </article>
+
+        <!-- 3. Webinars -->
+        <article class="card pillar-card">
+          <div>
+            <span class="badge">03 • Live Forum</span>
+            <h3>The Steam Webinars</h3>
+            <p>Join our monthly interdisciplinary forum connecting scholars, practitioners, and community members across fields of study.</p>
+          </div>
+          <a href="https://thesteamwebinars.netlify.app" class="btn btn-outline">Launch Webinars Site →</a>
+        </article>
+
+        <!-- 4. Media -->
+        <article class="card pillar-card">
+          <div>
+            <span class="badge">04 • Newsroom</span>
+            <h3>Media</h3>
+            <p>Read event reports, browse photo galleries from hosted sessions, view posters, and listen to podcast conversations.</p>
+          </div>
+          <a href="media.html" class="btn btn-outline">Open Media Hub →</a>
+        </article>
+
+        <!-- 5. Vacancy -->
+        <article class="card pillar-card">
+          <div>
+            <span class="badge">05 • Opportunities</span>
+            <h3>Vacancy</h3>
+            <p>View open positions for tutors, facilitators, editorial reviewers, and media coordinators within the Academy.</p>
+          </div>
+          <a href="vacancy.html" class="btn btn-outline">View Vacancies →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COZY ACADEMIC ABOUT & CONTACT BAND -->
+  <section class="about-band bg-photo-section" data-bg-image="">
+    <div class="container about-grid">
+      <div>
+        <span class="page-eyebrow">About Us</span>
+        <h2 style="font-size: 1.65rem; font-weight: 800; margin-bottom: 12px;">Built for Thoughtful Learning</h2>
+        <p style="color: var(--text-muted); margin-bottom: 12px;">
+          The Steam African Academy exists to make academic mentorship and scholarly inquiry welcoming, practical, and accessible—whether you are a primary school learner building strong foundations or a university student refining critical research skills.
+        </p>
+        <p style="color: var(--text-muted);">
+          Founded by <strong>Mr. Survice Mokwena</strong> &amp; <strong>Ms. Mapitsi Moeng</strong>.
+        </p>
+      </div>
+
+      <div class="about-box">
+        <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 8px;">Get in Touch</h3>
+        <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 14px;">
+          Have a question about tutorials, publications, or partnerships? Write to our team directly:
+        </p>
+        <a href="mailto:thesteamwebinars@gmail.com" class="btn btn-blue" style="width: 100%;">
+          thesteamwebinars@gmail.com
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--brand-blue);">THE STEAM AFRICAN ACADEMY</strong> • Scholarship, Tutorials &amp; Public Dialogue
+      </div>
+      <div>
+        © 2026 The Steam African Academy. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Optional Background Photo Activator (Leaves clean cream background when data-bg-image is empty)
+    document.querySelectorAll(".bg-photo-section").forEach((section) => {
+      const img = section.getAttribute("data-bg-image");
+      if (img && img.trim() !== "") {
+        section.style.backgroundImage = `url('${img.trim()}')`;
+        section.classList.add("has-bg-photo");
+      }
+    });
+  </script>
+</body>
+</html>

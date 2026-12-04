@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Steam Webinars | Academic & Community Forum</title>
+
+    <!-- Open Graph & Social Media Sharing Meta Tags -->
+    <meta property="og:title" content="The Steam Webinars | Academic & Community Forum">
+    <meta property="og:description" content="Monthly 1-hour interdisciplinary webinars connecting academics and community members. Free Attendance Certificate included.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="mapitsi-poster.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Steam Webinars | Academic & Community Forum">
+    <meta name="twitter:description" content="Monthly 1-hour interdisciplinary webinars connecting academics and community members.">
+    <meta name="twitter:image" content="mapitsi-poster.png">
+    
+    <!-- Google Fonts: Inter for crisp UI & Playfair Display for academic elegance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        steam: {
+                            black: '#050505',
+                            card: '#111216',
+                            border: '#1F222A',
+                            coral: '#FF4F4F',
+                            blue: '#335CFF',
+                            lime: '#66FF00',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Brand Gradients & Academic Polish */
+        .text-steam-gradient {
+            background: linear-gradient(90deg, #FF4F4F 0%, #D4A017 45%, #66FF00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .prism-glow {
+            box-shadow: 0 0 40px -10px rgba(51, 92, 255, 0.25), 0 0 25px -12px rgba(255, 79, 79, 0.25);
+        }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle Hover Elevation */
+        .hover-elevate {
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+        .hover-elevate:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #272A34;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF4F4F;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-steam-black dark:text-slate-100 font-sans antialiased selection:bg-steam-coral selection:text-white transition-colors duration-300 overflow-x-hidden">
+
+    <!-- =====================================================================
+         STICKY NAVIGATION BAR
+    ====================================================================== -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/90 dark:bg-steam-black/85 border-b border-slate-200 dark:border-steam-border transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Left: Custom SVG Geometric Prism Logo & Brand Name -->
+                <a href="#upcoming" onclick="showPage('home', 'upcoming')" class="flex items-center gap-3 group focus:outline-none">
+                    <!-- SVG Recreation of The Steam Webinars Logo -->
+                    <div class="w-11 h-11 rounded-xl bg-black border border-white/10 flex items-center justify-center p-1.5 shadow-md group-hover:scale-105 transition-transform">
+                        <svg viewBox="0 0 120 110" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="The Steam Webinars Logo">
+                            <!-- Lime Green Back Cone -->
+                            <path d="M52 12 L10 88 C6 95 14 102 52 102 C90 102 98 95 94 88 L52 12 Z" fill="#66FF00"/>
+                            <!-- Coral Red Middle Cone -->
+                            <path d="M57 10 L15 88 C11 96 20 104 58 104 C96 104 105 96 101 88 L57 10 Z" fill="#FF4F4F"/>
+                            <!-- Royal Blue Front Cone -->
+                            <path d="M62 16 L24 85 C20 92 28 98 62 98 C96 98 104 92 100 85 L62 16 Z" fill="#335CFF"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="text-sm sm:text-base font-extrabold tracking-tight text-steam-gradient">The Steam</span>
+                        <span class="text-lg sm:text-xl font-black tracking-wider text-steam-coral uppercase">WEBINARS</span>
+                    </div>
+                </a>
+
+                <!-- Center/Right: Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Primary Navigation">
+                    <a href="https://thesteamafricanacademy.netlify.app" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-steam-blue dark:text-blue-400 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">
+                        ← Home
+                    </a>
+                    <button type="button" onclick="showPage('archive')" id="nav-archive-btn" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-steam-coral dark:hover:text-steam-coral hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">
+                        Archive
+                    </button>
+                    <button type="button" onclick="showPage('apply')" id="nav-speakers-btn" class="mx-1 px-4 py-2 rounded-xl text-sm font-semibold border border-steam-coral text-steam-coral hover:bg-steam-coral hover:text-white transition-all shadow-sm">
+                        Call for Speakers
+                    </button>
+                    <button type="button" onclick="showPage('verify')" id="nav-verify-btn" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-steam-coral dark:hover:text-steam-coral hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">
+                        Verify Certificate
+                    </button>
+                    <a href="#about" onclick="showPage('home', 'about')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-steam-coral dark:hover:text-steam-coral hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">
+                        About
+                    </a>
+                    <a href="#faq" onclick="showPage('home', 'faq')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-steam-coral dark:hover:text-steam-coral hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">
+                        FAQs
+                    </a>
+                    <a href="#contact" onclick="showPage('home', 'contact')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-steam-coral dark:hover:text-steam-coral hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">
+                        Contact
+                    </a>
+                </nav>
+
+                <!-- Far Right: Utility Controls (Theme Toggle + Mobile Menu Button) -->
+                <div class="flex items-center gap-2">
+                    <!-- Dark/Light Mode Toggle -->
+                    <button id="theme-toggle" type="button" aria-label="Toggle Dark or Light Mode" class="p-2.5 rounded-xl border border-slate-200 dark:border-steam-border bg-slate-100 dark:bg-steam-card text-slate-700 dark:text-slate-300 hover:border-steam-blue dark:hover:border-steam-blue transition-colors">
+                        <!-- Sun Icon (shown in dark mode) -->
+                        <svg id="icon-sun" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                        <!-- Moon Icon (shown in light mode) -->
+                        <svg id="icon-moon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                    </button>
+
+                    <!-- Mobile Hamburger Menu Button -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-steam-border bg-slate-100 dark:bg-steam-card text-slate-700 dark:text-slate-200 hover:border-steam-coral transition-colors">
+                        <svg id="menu-open-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="menu-close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-Down Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-steam-border bg-white dark:bg-steam-card px-4 pt-3 pb-5 space-y-2 shadow-xl">
+            <a href="https://thesteamafricanacademy.netlify.app" class="block px-4 py-3 rounded-xl text-base font-semibold text-steam-blue dark:text-blue-400 hover:bg-slate-100 dark:hover:bg-white/5">
+                ← Home (The Steam African Academy)
+            </a>
+            <button type="button" onclick="showPage('archive'); closeMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">
+                Past Sessions Archive
+            </button>
+            <button type="button" onclick="showPage('verify'); closeMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">
+                Verify Certificate
+            </button>
+            <button type="button" onclick="showPage('apply'); closeMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-steam-coral bg-steam-coral/10 border border-steam-coral/30">
+                Call for Speakers (Apply) →
+            </button>
+            <a href="#about" onclick="showPage('home', 'about'); closeMobileMenu();" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">
+                About The Steam Webinars
+            </a>
+            <a href="#faq" onclick="showPage('home', 'faq'); closeMobileMenu();" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">
+                FAQs
+            </a>
+            <a href="#contact" onclick="showPage('home', 'contact'); closeMobileMenu();" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">
+                Contact & Inquiries
+            </a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         VIEW 1: MAIN LANDING PAGE (index.html)
+    ====================================================================== -->
+    <main id="page-home">
+
+        <!-- 1. HERO / UPCOMING SESSION SPOTLIGHT -->
+        <section id="upcoming" class="relative pt-10 pb-20 sm:pt-14 sm:pb-28 border-b border-slate-200 dark:border-steam-border overflow-hidden">
+            <!-- Subtle Ambient Background Glows -->
+            <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-steam-blue/10 blur-3xl"></div>
+            <div class="pointer-events-none absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-steam-coral/10 blur-3xl"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                
+                <!-- Cadence Pill Banner -->
+                <div class="inline-flex flex-wrap items-center gap-2 px-4 py-1.5 rounded-full bg-slate-200/70 dark:bg-steam-card border border-slate-300 dark:border-steam-border text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 mb-8">
+                    <span class="w-2.5 h-2.5 rounded-full bg-steam-lime animate-pulse"></span>
+                    <span>Hosted Monthly</span>
+                    <span class="text-slate-400 dark:text-slate-600">•</span>
+                    <span>1-Hour Interdisciplinary Session</span>
+                    <span class="text-slate-400 dark:text-slate-600">•</span>
+                    <span class="text-steam-coral font-semibold">Certificate of Attendance</span>
+                </div>
+
+                <!-- Main Grid: Session Details (Left) + Event Poster Frame (Right) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    
+                    <!-- Left Column: Session Information & Action Buttons -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- 1. Default Badge (Shown when googleMeetLink is empty) -->
+                        <div id="next-webinar-badge" class="inline-block px-3 py-1 rounded-md bg-steam-blue/15 border border-steam-blue/30 text-steam-blue dark:text-blue-400 text-xs font-bold uppercase tracking-widest">
+                            Previously Live Webinar
+                        </div>
+
+                        <!-- 2. Live Now Bar (Hidden by default; replaces the badge when googleMeetLink is added) -->
+                        <div id="live-now-bar" class="hidden flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-steam-lime/10 border border-steam-lime/40">
+                            <div class="flex items-center gap-2.5">
+                                <span class="relative flex h-3 w-3">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-steam-lime opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-3 w-3 bg-steam-lime"></span>
+                                </span>
+                                <span class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-emerald-700 dark:text-steam-lime">
+                                    Live Now
+                                </span>
+                            </div>
+
+                            <a id="btn-live-meet" href="" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-steam-lime hover:bg-lime-400 text-black font-extrabold text-xs sm:text-sm uppercase tracking-wide shadow-sm transition-transform hover:scale-105">
+                                <span>Click Here</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <h1 id="display-topic" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+                            How social media shapes the brain and social well-being
+                        </h1>
+
+                        <!-- Speaker & Schedule Metadata Card -->
+                        <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-steam-card border border-slate-200 dark:border-steam-border space-y-4 shadow-sm">
+                            <div class="flex items-start sm:items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-steam-coral/15 border border-steam-coral/30 flex items-center justify-center text-steam-coral shrink-0">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Featured Presenter</p>
+                                    <p id="display-speaker" class="text-lg font-bold text-slate-900 dark:text-white">Ms. Mapitsi Moeng (Co-Founder)</p>
+                                </div>
+                            </div>
+
+                            <div class="h-px bg-slate-200 dark:bg-steam-border"></div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-steam-blue/15 text-steam-blue dark:text-blue-400 flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400">Date</p>
+                                        <p id="display-date" class="text-sm font-semibold text-slate-900 dark:text-white">Friday, 27 November 2026</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-steam-lime/15 text-emerald-600 dark:text-steam-lime flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400">Time</p>
+                                        <p id="display-time" class="text-sm font-semibold text-slate-900 dark:text-white">8:00 PM – 9:00 PM SAST</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Live SAST Countdown Timer -->
+                            <div class="h-px bg-slate-200 dark:bg-steam-border"></div>
+                            <div id="countdown-wrapper" class="flex flex-wrap items-center justify-between gap-3">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Countdown to Session</span>
+                                <div id="countdown-boxes" class="flex items-center gap-2 text-center">
+                                    <div class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-black/60 border border-slate-200 dark:border-white/10 min-w-[3.25rem]">
+                                        <span id="cd-days" class="block text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">--</span>
+                                        <span class="text-[10px] uppercase tracking-wider text-slate-500">Days</span>
+                                    </div>
+                                    <div class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-black/60 border border-slate-200 dark:border-white/10 min-w-[3.25rem]">
+                                        <span id="cd-hours" class="block text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">--</span>
+                                        <span class="text-[10px] uppercase tracking-wider text-slate-500">Hrs</span>
+                                    </div>
+                                    <div class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-black/60 border border-slate-200 dark:border-white/10 min-w-[3.25rem]">
+                                        <span id="cd-mins" class="block text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">--</span>
+                                        <span class="text-[10px] uppercase tracking-wider text-slate-500">Mins</span>
+                                    </div>
+                                    <div class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-black/60 border border-slate-200 dark:border-white/10 min-w-[3.25rem]">
+                                        <span id="cd-secs" class="block text-sm sm:text-base font-extrabold text-steam-coral">--</span>
+                                        <span class="text-[10px] uppercase tracking-wider text-slate-500">Secs</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Primary Action Buttons: Google Calendar RSVP, Google Forms Certificate & Past Sessions Archive -->
+                        <div class="pt-2 space-y-3">
+                            <div class="flex flex-col sm:flex-row gap-3.5">
+                                <!-- RSVP Button -->
+                                <a id="btn-rsvp" href="https://calendar.app.google/jrkSNX1PQe3ZishL9" target="_blank" rel="noopener noreferrer" class="hover-elevate flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-steam-coral hover:bg-[#ff3838] text-white font-bold text-sm sm:text-base shadow-lg shadow-steam-coral/25 transition-all">
+                                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                    </svg>
+                                    <span>RSVP via Google Calendar</span>
+                                </a>
+
+                                <!-- Certificate Attendance Button -->
+                                <a id="btn-certificate" href="https://forms.gle/yvmwNHaiTcePFvZw8" target="_blank" rel="noopener noreferrer" class="hover-elevate flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-steam-blue hover:bg-blue-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-steam-blue/25 transition-all">
+                                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                                    </svg>
+                                    <span>Claim Attendance Certificate</span>
+                                </a>
+                            </div>
+
+                            <!-- Dedicated Past Sessions Archive Button on Home Page -->
+                            <div>
+                                <button type="button" onclick="showPage('archive')" class="hover-elevate w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-white dark:bg-steam-card hover:bg-slate-100 dark:hover:bg-white/5 text-slate-900 dark:text-white border border-slate-300 dark:border-steam-border font-semibold text-sm sm:text-base transition-all">
+                                    <svg class="w-5 h-5 text-steam-lime shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                                    </svg>
+                                    <span>View Past Sessions Archive</span>
+                                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <p class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                                <svg class="w-4 h-4 text-steam-lime shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <span>RSVP adds the meeting link to your calendar. Complete the Google Form during/after the session to receive your certificate.</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Monthly Event Poster Frame (Fits uploaded image size, keeps 4:5 fallback size when empty) -->
+                    <div class="lg:col-span-5">
+                        <div class="relative rounded-2xl p-3 bg-white dark:bg-steam-card border border-slate-200 dark:border-steam-border prism-glow hover-elevate">
+                            <!-- Poster Image Container: Defaults to aspect-[4/5] for fallback graphic; switches to natural image height when a poster is uploaded -->
+                            <div id="poster-container" class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-steam-black border border-white/10 flex flex-col justify-between">
+                                
+                                <!-- Actual Image Tag (Scales naturally to the uploaded image's full proportions) -->
+                                <img id="display-poster-img" src="mapitsi-poster.png" alt="Upcoming Webinar Official Poster" class="hidden w-full h-auto block">
+
+                                <!-- Built-In Stylized Academic Poster Preview (Shown when no external image file is set yet) -->
+                                <div id="default-poster-graphic" class="w-full h-full p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-[#0B0D13] via-[#050505] to-[#121624] text-white relative">
+                                    <!-- Decorative Corner Accents -->
+                                    <div class="absolute top-0 right-0 w-32 h-32 bg-steam-coral/20 blur-2xl rounded-full"></div>
+                                    <div class="absolute bottom-0 left-0 w-32 h-32 bg-steam-blue/25 blur-2xl rounded-full"></div>
+
+                                    <!-- Poster Header -->
+                                    <div class="flex items-center justify-between border-b border-white/10 pb-4 relative z-10">
+                                        <div class="flex items-center gap-2">
+                                            <svg viewBox="0 0 120 110" class="w-7 h-7" fill="none">
+                                                <path d="M52 12 L10 88 C6 95 14 102 52 102 C90 102 98 95 94 88 L52 12 Z" fill="#66FF00"/>
+                                                <path d="M57 10 L15 88 C11 96 20 104 58 104 C96 104 105 96 101 88 L57 10 Z" fill="#FF4F4F"/>
+                                                <path d="M62 16 L24 85 C20 92 28 98 62 98 C96 98 104 92 100 85 L62 16 Z" fill="#335CFF"/>
+                                            </svg>
+                                            <span class="text-xs font-extrabold tracking-wider uppercase text-steam-coral">The Steam Webinars</span>
+                                        </div>
+                                        <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest bg-steam-lime/20 text-steam-lime border border-steam-lime/30">Monthly Series</span>
+                                    </div>
+
+                                    <!-- Poster Center Title -->
+                                    <div class="my-auto py-4 space-y-3 relative z-10">
+                                        <p class="text-xs uppercase tracking-[0.2em] text-blue-400 font-semibold">November 2026 Session</p>
+                                        <h2 id="poster-fallback-topic" class="font-serif text-2xl sm:text-3xl font-bold leading-snug text-white">
+                                            How social media shapes the brain and social well-being
+                                        </h2>
+                                        <div class="w-12 h-1 bg-steam-coral rounded-full"></div>
+                                        <p class="text-sm text-slate-300">
+                                            Presented by <strong id="poster-fallback-speaker" class="text-white">Ms. Mapitsi Moeng</strong>
+                                        </p>
+                                    </div>
+
+                                    <!-- Poster Footer -->
+                                    <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-300 relative z-10">
+                                        <div>
+                                            <p id="poster-fallback-date" class="font-bold text-white">27 Nov 2026</p>
+                                            <p id="poster-fallback-time" class="text-slate-400">20:00 – 21:00 SAST</p>
+                                        </div>
+                                        <span class="px-3 py-1 rounded-lg bg-white/10 text-[11px] font-semibold text-steam-lime">
+                                            Free Certificate
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Official Monthly Poster Caption -->
+                            <div class="mt-3 flex items-center justify-between gap-2 px-2 py-1.5 rounded-xl bg-slate-100 dark:bg-black/60 border border-slate-200 dark:border-white/5">
+                                <span class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Official Monthly Poster</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CALL FOR SPEAKERS BANNER (Placed BEFORE the About Section) -->
+        <section id="call-for-speakers" class="py-16 sm:py-20 border-b border-slate-200 dark:border-steam-border reveal">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#0E121D] via-[#111216] to-[#190E14] border border-steam-coral/30 p-8 sm:p-12 lg:p-14 shadow-2xl">
+                    <!-- Accent Glows -->
+                    <div class="pointer-events-none absolute -right-16 -bottom-16 w-72 h-72 rounded-full bg-steam-coral/20 blur-3xl"></div>
+                    <div class="pointer-events-none absolute -left-16 -top-16 w-72 h-72 rounded-full bg-steam-blue/20 blur-3xl"></div>
+
+                    <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                        <div class="max-w-2xl space-y-4">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-steam-coral/15 border border-steam-coral/40 text-steam-coral text-xs font-bold uppercase tracking-widest">
+                                Open Academic & Community Call
+                            </div>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight">
+                                Share Your Research & Lived Insights With Our Community
+                            </h2>
+                            <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                                We invite scholars, researchers, practitioners, and community leaders from all disciplines to propose a 1-hour webinar session for the last Friday of an upcoming month.
+                            </p>
+                        </div>
+
+                        <div class="shrink-0">
+                            <button type="button" onclick="showPage('apply')" class="hover-elevate w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-steam-coral hover:bg-[#ff3838] text-white font-bold text-base shadow-xl shadow-steam-coral/30 transition-all">
+                                <span>Apply to Speak</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ABOUT SECTION -->
+        <section id="about" class="py-20 sm:py-28 border-b border-slate-200 dark:border-steam-border reveal">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+                
+                <!-- Leadership & Founding Team (Placed BEFORE the Mission Text, with Founders Side by Side) -->
+                <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-steam-card border border-slate-200 dark:border-steam-border shadow-sm space-y-6">
+                    <div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Leadership & Founding Team</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">The executive members</p>
+                    </div>
+
+                    <!-- Founders Section Container - SIDE BY SIDE -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+
+                        <!-- Founder 1: Mr. Survice Mokwena -->
+                        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden shadow-lg">
+                            <!-- FULL PHOTO - No cropping of face needed -->
+                            <div class="w-full aspect-[4/5] bg-zinc-800 overflow-hidden">
+                                <img src="founder-survice.jpg" 
+                                     alt="Mr. Survice Mokwena" 
+                                     class="w-full h-full object-cover object-top" />
+                            </div>
+                            <!-- Name + Bio below photo -->
+                            <div class="p-6 flex flex-col items-center text-center">
+                                <h4 class="text-xl font-bold text-white mb-1">Mr. Survice Mokwena</h4>
+                                <p class="text-cyan-400 text-sm font-medium mb-3">Founder</p>
+                                <p class="text-zinc-400 text-sm leading-relaxed">
+                                    Leading the vision to bridge academic research and practical community problem-solving across disciplines.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Founder 2: Ms. Mapitsi Moeng -->
+                        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden shadow-lg">
+                            <!-- FULL PHOTO -->
+                            <div class="w-full aspect-[4/5] bg-zinc-800 overflow-hidden">
+                                <img src="founder-mapitsi.jpg" 
+                                     alt="Ms. Mapitsi Moeng" 
+                                     class="w-full h-full object-cover object-top" />
+                            </div>
+                            <!-- Name + Bio below photo -->
+                            <div class="p-6 flex flex-col items-center text-center">
+                                <h4 class="text-xl font-bold text-white mb-1">Ms. Mapitsi Moeng</h4>
+                                <p class="text-emerald-400 text-sm font-medium mb-3">Co-Founder</p>
+                                <p class="text-zinc-400 text-sm leading-relaxed">
+                                    Driving interdisciplinary collaboration and fostering impactful dialogue between scholars and community members.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Mission & Community Dialogue Philosophy -->
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-steam-coral mb-2">About The Initiative</p>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white leading-tight">
+                            Making Academic Discussions Accessible & Fostering Community Contribution
+                        </h2>
+                    </div>
+
+                    <div class="space-y-4 text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
+                        <p>
+                            <strong class="text-slate-900 dark:text-white">The Steam Webinars</strong> is an interdisciplinary forum dedicated to making academic discussions accessible and fostering meaningful community contribution. Hosting monthly one-hour sessions on the last Friday of every month, we bridge the divide between scholarly inquiry and everyday life across all fields of study.
+                        </p>
+                        <p>
+                            What makes our platform unique is our commitment to open dialogue between <strong class="text-steam-blue dark:text-blue-400">academics and ordinary community members</strong>. Rather than keeping research behind closed institutional doors, we bring researchers, practitioners, and the broader public into the same conversation.
+                        </p>
+                        <p>
+                            This collaborative model creates a deeper, mutual understanding of the real challenges community members face - while offering practical, evidence-informed pathways through which communities can be supported and empowered.
+                        </p>
+                    </div>
+
+                    <!-- Three Core Pillars -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                        <div class="p-4 rounded-xl bg-white dark:bg-steam-card border border-slate-200 dark:border-steam-border">
+                            <span class="text-steam-coral font-bold text-sm block mb-1">Disciplines</span>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">science, humanities, health, technology, and social studies.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-white dark:bg-steam-card border border-slate-200 dark:border-steam-border">
+                            <span class="text-steam-blue dark:text-blue-400 font-bold text-sm block mb-1">Inclusive Discussions</span>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Academics and community voices brought together as one.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-white dark:bg-steam-card border border-slate-200 dark:border-steam-border">
+                            <span class="text-emerald-600 dark:text-steam-lime font-bold text-sm block mb-1">Certified Learning</span>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Attendees receive an official Certificate of Attendance/Presentation every session.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. FREQUENTLY ASKED QUESTIONS (FAQ) SECTION -->
+        <section id="faq" class="py-20 sm:py-24 border-b border-slate-200 dark:border-steam-border reveal">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                <div class="text-center space-y-3">
+                    <p class="text-xs font-bold uppercase tracking-widest text-steam-blue dark:text-blue-400">Attendee & Speaker Guide</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+                        Frequently Asked Questions
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">
+                        Quick answers about joining our monthly discussions, claiming your certificate, and submitting speaker proposals.
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <!-- FAQ 1 -->
+                    <details class="group rounded-2xl bg-white dark:bg-steam-card border border-slate-200 dark:border-steam-border p-5 sm:p-6 shadow-sm">
+                        <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+                            <span>Are The Steam Webinars free to attend?</span>
+                            <span class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/5 flex items-center justify-center text-steam-coral group-open:rotate-45 transition-transform shrink-0">+</span>
+                        </summary>
+                        <p class="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Yes. All monthly sessions are completely free and open to students, academics, practitioners, and community members across all disciplines. Simply RSVP via Google Calendar to save the session details.
+                        </p>
+                    </details>
+
+                    <!-- FAQ 2 -->
+                    <details class="group rounded-2xl bg-white dark:bg-steam-card border border-slate-200 dark:border-steam-border p-5 sm:p-6 shadow-sm">
+                        <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+                            <span>How do I receive my Certificate of Attendance?</span>
+                            <span class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/5 flex items-center justify-center text-steam-coral group-open:rotate-45 transition-transform shrink-0">+</span>
+                        </summary>
+                        <p class="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                            During or immediately after the live session, click the <strong>Claim Attendance Certificate</strong> button on the homepage and fill in the Google Form with your full name and email address as you would like them to appear on your certificate.
+                        </p>
+                    </details>
+
+                    <!-- FAQ 3 -->
+                    <details class="group rounded-2xl bg-white dark:bg-steam-card border border-slate-200 dark:border-steam-border p-5 sm:p-6 shadow-sm">
+                        <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+                            <span>Do I need to turn on my camera or microphone during the webinar?</span>
+                            <span class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/5 flex items-center justify-center text-steam-coral group-open:rotate-45 transition-transform shrink-0">+</span>
+                        </summary>
+                        <p class="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                            No, turning on your camera is completely optional. We ask attendees to keep their microphones muted during the main presentation and use the chat or unmute during the open Q&amp;A segment to ask questions or share community perspectives.
+                        </p>
+                    </details>
+
+                    <!-- FAQ 4 -->
+                    <details class="group rounded-2xl bg-white dark:bg-steam-card border border-slate-200 dark:border-steam-border p-5 sm:p-6 shadow-sm">
+                        <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+                            <span>Who can apply to present a topic?</span>
+                            <span class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/5 flex items-center justify-center text-steam-coral group-open:rotate-45 transition-transform shrink-0">+</span>
+                        </summary>
+                        <p class="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                            We welcome researchers, postgraduate students, educators, healthcare and industry practitioners, as well as community advocates with lived insights. Click <strong>Call for Speakers</strong> in the navigation bar to submit your abstract.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CONTACT SECTION -->
+        <section id="contact" class="py-20 sm:py-24 reveal">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+                <p class="text-xs font-bold uppercase tracking-widest text-steam-lime">Get In Touch</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+                    For Inquiries and Partnership
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg max-w-2xl mx-auto">
+                    Have a question about an upcoming session, attendance certificates, or community partnerships? Reach out directly to our organizing team.
+                </p>
+
+                <!-- Email Action Card -->
+                <div class="inline-flex flex-col sm:flex-row items-center gap-3 p-3 rounded-2xl bg-white dark:bg-steam-card border border-slate-200 dark:border-steam-border shadow-md">
+
+                    <!--email card-->
+                    <a href="mailto:thesteamwebinars@gmail.com" class="px-5 py-3 rounded-xl bg-slate-100 dark:bg-black/60 text-slate-900 dark:text-white font-mono text-sm sm:text-base font-semibold hover:text-steam-coral transition-colors">
+                        thesteamwebinars@gmail.com
+                    </a>
+                    <button type="button" onclick="copyContactEmail('thesteamwebinars@gmail.com')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-steam-blue hover:bg-blue-600 text-white text-sm font-bold transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                        </svg>
+                        <span>Copy Email</span>
+                    </button>
+                    
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         VIEW 2: DEDICATED PAST SESSIONS ARCHIVE PAGE (archive.html)
+    ====================================================================== -->
+    <section id="page-archive" class="hidden py-12 sm:py-20 min-h-[80vh]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Back to Main Page Link -->
+            <button type="button" onclick="showPage('home', 'upcoming')" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-steam-coral dark:hover:text-steam-coral mb-8 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                </svg>
+                <span>Back to Main Page</span>
+            </button>
+
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-steam-blue dark:text-blue-400 mb-2">missed a webinar?</p>
+                    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Past Sessions</h1>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md">
+                    Explore previous discussions
+                </p>
+            </div>
+
+            <!-- Archive Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Inaugural Session Card (30 October 2026) -->
+                <article data-bg-image="" class="archive-card relative overflow-hidden hover-elevate rounded-2xl bg-white dark:bg-steam-card bg-cover bg-center border border-slate-200 dark:border-steam-border p-6 flex flex-col justify-between shadow-sm">
+                    <div class="card-bg-overlay hidden pointer-events-none absolute inset-0 bg-white/90 dark:bg-steam-card/85 backdrop-blur-[1px]"></div>
+
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10">
+                                30 October 2026
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-steam-lime/15 text-emerald-700 dark:text-steam-lime">
+                                Completed
+                            </span>
+                        </div>
+                
+                        <h3 class="font-serif text-xl font-bold text-slate-900 dark:text-white mb-3 leading-snug">
+                            Contemporary Feminism: Feminism in the 21st Century
+                        </h3>
+                
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                            A discussion on the effects of contemporary feminism in today's generation
+                        </p>
+                    </div>
+                
+                    <!-- Action Buttons for Past Materials -->
+                    <div class="relative z-10 pt-4 border-t border-slate-200 dark:border-steam-border flex flex-wrap items-center gap-2">
+                        <a href="contemporaryfeminisms-thesteamwebinars.pptx" target="_blank" class="px-3 py-1.5 rounded-lg bg-steam-blue/15 text-steam-blue dark:text-blue-400 text-xs font-semibold hover:bg-steam-blue hover:text-white transition-colors">
+                            Download Documents
+                        </a>
+                        <a href="https://youtube.com/@thesteamwebinars?si=7i1Weftd5BYRW8yK" target="_blank" class="px-3 py-1.5 rounded-lg bg-steam-coral/15 text-steam-coral text-xs font-semibold hover:bg-steam-coral hover:text-white transition-colors">
+                            Watch Recording
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Next Scheduled Archive Slot -->
+                <article class="rounded-2xl border border-dashed border-slate-300 dark:border-steam-border/80 bg-slate-100/50 dark:bg-steam-card/30 p-6 flex flex-col items-center justify-center text-center min-h-[260px]">
+                    <div class="w-12 h-12 rounded-full bg-steam-blue/10 text-steam-blue dark:text-blue-400 flex items-center justify-center mb-3">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m-6 0h6m-6 0H6"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-800 dark:text-slate-200 mb-1">Upcoming</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 max-w-xs">
+                        27 November 2026 webinar documents will be accessed here
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 3: DEDICATED SPEAKER APPLICATION PAGE (apply.html)
+    ====================================================================== -->
+    <section id="page-apply" class="hidden py-12 sm:py-20 min-h-[80vh]">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Back to Main Page Link -->
+            <button type="button" onclick="showPage('home', 'upcoming')" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-steam-coral dark:hover:text-steam-coral mb-8 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                </svg>
+                <span>Back to Main Page</span>
+            </button>
+
+            <!-- Form Container -->
+            <div class="rounded-3xl bg-white dark:bg-steam-card border border-slate-200 dark:border-steam-border p-6 sm:p-10 shadow-xl">
+                <div class="border-b border-slate-200 dark:border-steam-border pb-6 mb-8">
+                    <span class="inline-block px-3 py-1 rounded-full bg-steam-coral/15 text-steam-coral text-xs font-bold uppercase tracking-widest mb-3">
+                        Call for Speakers
+                    </span>
+                    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+                        Speaker Proposal Application
+                    </h1>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
+                        Complete the form below to <strong class="text-slate-800 dark:text-slate-200">submit your topic</strong> proposal directly to our organizing team.
+                    </p>
+                </div>
+
+                <!-- Speaker Application Form -->
+                <form id="speaker-form" onsubmit="handleSpeakerSubmit(event)" class="space-y-6">
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="applicant-name" class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2">
+                                Full Name & Academic/Professional Title <span class="text-steam-coral">*</span>
+                            </label>
+                            <input type="text" id="applicant-name" required placeholder="e.g., Dr. Thabo Mokwena / Ms. Jane Frost" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-black/60 border border-slate-300 dark:border-steam-border text-slate-900 dark:text-white focus:outline-none focus:border-steam-blue transition-colors">
+                        </div>
+
+                        <div>
+                            <label for="applicant-email" class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2">
+                                Email Address <span class="text-steam-coral">*</span>
+                            </label>
+                            <input type="email" id="applicant-email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-black/60 border border-slate-300 dark:border-steam-border text-slate-900 dark:text-white focus:outline-none focus:border-steam-blue transition-colors">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="applicant-affiliation" class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2">
+                            Institution / Organization / Community Affiliation
+                        </label>
+                        <input type="text" id="applicant-affiliation" placeholder="e.g., University of Limpopo, Independent Researcher" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-black/60 border border-slate-300 dark:border-steam-border text-slate-900 dark:text-white focus:outline-none focus:border-steam-blue transition-colors">
+                    </div>
+
+                    <div>
+                        <label for="applicant-topic" class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2">
+                            Proposed Webinar Topic Title <span class="text-steam-coral">*</span>
+                        </label>
+                        <input type="text" id="applicant-topic" required placeholder="Enter a clear, engaging title for your 1-hour session" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-black/60 border border-slate-300 dark:border-steam-border text-slate-900 dark:text-white focus:outline-none focus:border-steam-blue transition-colors">
+                    </div>
+
+                    <div>
+                        <label for="applicant-abstract" class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2">
+                            Brief Abstract / Session Overview (100–200 words) <span class="text-steam-coral">*</span>
+                        </label>
+                        <textarea id="applicant-abstract" rows="4" required placeholder="Summarize your topic, key takeaways, and how it bridges academic insight with community relevance..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-black/60 border border-slate-300 dark:border-steam-border text-slate-900 dark:text-white focus:outline-none focus:border-steam-blue transition-colors"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="applicant-month" class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2">
+                            Preferred Month to Present <span class="text-steam-coral">*</span>
+                        </label>
+                        <select id="applicant-month" required class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-black/60 border border-slate-300 dark:border-steam-border text-slate-900 dark:text-white focus:outline-none focus:border-steam-blue transition-colors">
+                            <option value="">Select a preferred month...</option>
+                            <option value="January (Last Friday)">January</option>
+                            <option value="February (Last Friday)">February</option>
+                            <option value="March (Last Friday)">March</option>
+                            <option value="April (Last Friday)">April</option>
+                            <option value="May (Last Friday)">May</option>
+                            <option value="June (Last Friday)">June</option>
+                            <option value="July (Last Friday)">July</option>
+                            <option value="August (Last Friday)">August</option>
+                            <option value="September (Last Friday)">September</option>
+                            <option value="October (Last Friday)">October</option>
+                            <option value="November (Last Friday)">November</option>
+                            <option value="Any Available Month">Any Available Month</option>
+                        </select>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" class="hover-elevate w-full inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-steam-coral hover:bg-[#ff3838] text-white font-bold text-base shadow-lg shadow-steam-coral/25 transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            <span>Submit</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Confirmation Receipt Box -->
+                <div id="application-receipt" class="hidden mt-8 p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-4">
+                    <div class="flex items-center gap-3 text-emerald-600 dark:text-steam-lime">
+                        <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <h3 class="font-bold text-lg">Submission Notice!</h3>
+                    </div>
+                    <p class="text-sm text-slate-700 dark:text-slate-300">
+                        Your email is submitted to <strong>The Steam Webinars</strong>. If your email app didn't open automatically, you can click the direct button below:
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <a id="manual-mailto-link" href="#" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-steam-blue text-white text-sm font-bold hover:bg-blue-600 transition-colors">
+                            Open in Default Email App
+                        </a>
+                        <button type="button" onclick="resetSpeakerForm()" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-steam-border text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">
+                            Submit Another Proposal
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 4: DEDICATED CERTIFICATE VERIFICATION PAGE (RECREATED STYLE)
+    ====================================================================== -->
+    <section id="page-verify" class="hidden py-16 sm:py-24 min-h-[85vh] relative overflow-hidden">
+        <!-- Ambient Decorative Background Glows -->
+        <div class="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-steam-blue/10 blur-[120px] rounded-full"></div>
+
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <!-- Back to Main Page Link -->
+            <button type="button" onclick="showPage('home', 'upcoming')" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-steam-coral dark:hover:text-steam-coral mb-8 transition-colors group">
+                <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                </svg>
+                <span>Back to Main Page</span>
+            </button>
+
+            <!-- Recreated Sleek Modern Verification Panel -->
+            <div class="rounded-3xl bg-white/80 dark:bg-steam-card/90 backdrop-blur-xl border border-slate-200/80 dark:border-steam-border p-8 sm:p-12 shadow-2xl space-y-8 relative">
+                
+                <!-- Header Info -->
+                <div class="text-center space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-steam-blue/10 dark:bg-steam-blue/20 text-steam-blue dark:text-blue-400 text-xs font-bold uppercase tracking-widest border border-steam-blue/20">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                        Secure Credential Check
+                    </div>
+                    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
+                        Verify Certificate
+                    </h1>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
+                        Verify official records instantly using your unique <strong class="text-slate-900 dark:text-slate-200">Certificate ID</strong>.
+                    </p>
+                </div>
+
+                <!-- Recreated Search Input & Button Block (Perfect alignment for mobile and desktop) -->
+                <form id="verify-form" onsubmit="handleCertificateSearch(event)" class="space-y-4">
+                    <div class="space-y-2">
+                        <label for="search-query" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            Certificate ID <span class="text-steam-coral">*</span>
+                        </label>
+                        
+                        <!-- Desktop & Mobile Adaptive Group -->
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <div class="relative flex-1">
+                                <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                    </svg>
+                                </span>
+                                <input type="text" id="search-query" required placeholder="e.g. 2601" class="w-full pl-11 pr-4 py-4 rounded-2xl bg-slate-100 dark:bg-black/50 border border-slate-300 dark:border-steam-border text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-steam-blue dark:focus:border-steam-blue transition-colors text-sm sm:text-base font-medium shadow-inner">
+                            </div>
+                            
+                            <!-- Perfectly aligned button for both mobile (full width) and desktop (auto width) -->
+                            <button type="submit" id="verify-submit-btn" class="hover-elevate inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-r from-steam-blue to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-steam-blue/30 transition-all shrink-0">
+                                <span class="tracking-wide">Verify now</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Search Result Container (Dynamic States) -->
+                <div id="verify-result-container" class="hidden pt-2">
+                    <!-- Loading Spinner -->
+                    <div id="verify-loading" class="hidden py-10 text-center space-y-3">
+                        <div class="inline-block w-8 h-8 border-4 border-steam-blue border-t-transparent rounded-full animate-spin"></div>
+                        <p class="text-sm text-slate-500 font-medium animate-pulse">Querying secure database...</p>
+                    </div>
+
+                    <!-- Success Result Card -->
+                    <div id="verify-success-card" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-6 sm:p-8 space-y-6 shadow-lg">
+                        <div class="flex items-center justify-between flex-wrap gap-4 border-b border-emerald-500/20 pb-4">
+                            <div class="flex items-center gap-3 text-emerald-600 dark:text-steam-lime">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center shrink-0">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Authentic Certificate Confirmed</h3>
+                                    <p class="text-xs text-emerald-600 dark:text-steam-lime uppercase tracking-wider font-semibold">Verified Registry Entry</p>
+                                </div>
+                            </div>
+                            <span id="res-certid" class="px-3.5 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-700 dark:text-steam-lime font-mono text-xs font-bold border border-emerald-500/30"></span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <div class="p-4 rounded-xl bg-white/60 dark:bg-black/40 border border-emerald-500/15">
+                                <span class="block text-xs text-slate-500 uppercase font-semibold mb-1">Participant Name</span>
+                                <span id="res-name" class="font-bold text-slate-900 dark:text-white text-base"></span>
+                            </div>
+                            <div class="p-4 rounded-xl bg-white/60 dark:bg-black/40 border border-emerald-500/15">
+                                <span class="block text-xs text-slate-500 uppercase font-semibold mb-1">Role</span>
+                                <span id="res-role" class="font-semibold text-slate-900 dark:text-white"></span>
+                            </div>
+                            <div class="sm:col-span-2 p-4 rounded-xl bg-white/60 dark:bg-black/40 border border-emerald-500/15">
+                                <span class="block text-xs text-slate-500 uppercase font-semibold mb-1">Webinar Topic</span>
+                                <span id="res-session" class="font-semibold text-slate-900 dark:text-white text-base"></span>
+                            </div>
+                            <div class="p-4 rounded-xl bg-white/60 dark:bg-black/40 border border-emerald-500/15">
+                                <span class="block text-xs text-slate-500 uppercase font-semibold mb-1">Session Date</span>
+                                <span id="res-date" class="font-medium text-slate-700 dark:text-slate-300"></span>
+                            </div>
+                            <div class="p-4 rounded-xl bg-white/60 dark:bg-black/40 border border-emerald-500/15">
+    <span class="block text-xs text-slate-500 uppercase font-semibold mb-1">Registered Email</span>
+    <span id="res-email" class="block font-medium text-slate-700 dark:text-slate-300 break-all"></span>
+</div>
+
+                        </div>
+
+                        <!-- Download Certificate Action (Opens Standalone Blurred Overlay View) -->
+                        <div class="pt-2 border-t border-emerald-500/20">
+                            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                                <p class="text-xs text-slate-600 dark:text-slate-300">
+                                    Download your official certificate and attendance transcript.
+                                </p>
+                                <button type="button" id="download-cert-btn" onclick="openDownloadModal()" class="hover-elevate w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg transition-all shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                                    </svg>
+                                    <span>Download Certificate</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Not Found / Error Result Card -->
+                    <div id="verify-error-card" class="hidden rounded-2xl bg-steam-coral/10 border border-steam-coral/30 p-6 sm:p-8 space-y-4 text-center shadow-lg">
+                        <div class="w-12 h-12 rounded-full bg-steam-coral/20 text-steam-coral flex items-center justify-center mx-auto">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 dark:text-white">Certificate Not Found</h3>
+                        <p id="verify-error-msg" class="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto leading-relaxed">
+                            No matching approved certificate record was found for this ID. Please check your spelling and try again.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         STANDALONE DOWNLOAD & TRANSCRIPT OVERLAY MODAL
+         (Keeps verification screen visible underneath with blur & low opacity)
+    ====================================================================== -->
+    <div id="certificate-download-modal" role="dialog" aria-modal="true" aria-labelledby="download-modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+        <!-- Blurred, Low-Opacity Backdrop over the Verification Page -->
+        <div onclick="closeDownloadModal()" class="absolute inset-0 bg-slate-950/75 backdrop-blur-md transition-opacity"></div>
+
+        <!-- Centered Download & Transcript Panel -->
+        <div class="relative z-10 w-full max-w-lg rounded-3xl bg-white dark:bg-steam-card border border-slate-200 dark:border-steam-border p-6 sm:p-8 shadow-2xl space-y-6">
+            <!-- Top Header & Close Button -->
+            <div class="flex items-start justify-between gap-4 border-b border-slate-200 dark:border-steam-border pb-4">
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-steam-lime text-[11px] font-bold uppercase tracking-widest mb-1.5">
+                        Verified Credential Ready
+                    </span>
+                    <h2 id="download-modal-title" class="font-serif text-2xl font-bold text-slate-900 dark:text-white">
+                        Download Documents
+                    </h2>
+                    <p id="modal-credential-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+                </div>
+
+                <button type="button" onclick="closeDownloadModal()" aria-label="Close download panel" class="p-2 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-slate-400 hover:text-steam-coral dark:hover:text-steam-coral transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Certificate Format Downloads -->
+            <div class="space-y-3">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    1. Official Certificate
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button type="button" id="download-pdf-btn" onclick="downloadVerifiedCertificate('pdf')" class="hover-elevate w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-steam-coral hover:bg-[#ff3838] text-white font-bold text-sm shadow-lg shadow-steam-coral/20 transition-all">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        </svg>
+                        <span>PDF Document</span>
+                    </button>
+
+                    <button type="button" id="download-png-btn" onclick="downloadVerifiedCertificate('png')" class="hover-elevate w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-steam-blue hover:bg-blue-600 text-white font-bold text-sm shadow-lg shadow-steam-blue/20 transition-all">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span>PNG Image</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Companion Attendance Transcript Download (PDF with Large Logo Header) -->
+            <div class="space-y-3 pt-2 border-t border-slate-200 dark:border-steam-border">
+                <div class="flex items-center justify-between">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        2. Companion Transcript
+                    </p>
+                    <span class="text-[11px] font-medium text-emerald-600 dark:text-steam-lime">Official PDF</span>
+                </div>
+                <button type="button" id="download-transcript-btn" onclick="downloadVerifiedTranscript()" class="hover-elevate w-full inline-flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl bg-slate-100 dark:bg-black/60 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-900 dark:text-white border border-slate-300 dark:border-steam-border font-bold text-sm transition-all">
+                    <svg class="w-4 h-4 text-steam-lime shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    <span>Download Official Transcript (pdf)</span>
+                </button>
+            </div>
+
+            <!-- Footer Action -->
+            <div class="pt-2 flex justify-end">
+                <button type="button" onclick="closeDownloadModal()" class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-steam-coral dark:hover:text-steam-coral transition-colors">
+                    ← Back to Verification Details
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         INSTITUTIONAL FOOTER
+    ====================================================================== -->
+    <footer class="bg-white dark:bg-steam-card border-t border-slate-200 dark:border-steam-border py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2.5">
+                <span class="font-extrabold text-steam-coral">THE STEAM WEBINARS</span>
+                <span>•</span>
+                <span>Every Last Friday of the Month (8:00–9:00 PM SAST)</span>
+            </div>
+            <div>
+                © 2026 The Steam Webinars. Founded by Mr. Survice Mokwena & Ms. Mapitsi Moeng.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="px-5 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold shadow-2xl flex items-center gap-2.5 border border-white/10">
+            <span class="w-2.5 h-2.5 rounded-full bg-steam-lime"></span>
+            <span id="toast-message">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT: MONTHLY UPDATE SETTINGS & INTERACTIVITY
+    ==================================================================== -->
+    <script>
+        /* ===================================================================
+           MONTHLY UPDATE SETTINGS (EDIT THESE LINES EVERY MONTH!)
+        ==================================================================== */
+        const MONTHLY_CONFIG = {
+            posterImageFile: "mapitsi-poster.png",
+            topicTitle: "How social media shapes the brain and social well-being",
+            speakerName: "Ms. Mapitsi Moeng (Co-Founder)",
+            sessionDate: "Friday, 27 November 2026",
+            sessionTime: "8:00 PM – 9:00 PM SAST",
+            sessionIsoDateTime: "2026-11-27T20:00:00+02:00",
+            googleMeetLink: "",
+            googleCalendarRsvpLink: "https://calendar.app.google/BX7VN5cbZY2tC9bv5",
+            googleFormsCertificateLink: "https://forms.gle/yvmwNHaiTcePFvZw8",
+            googleSheetId: "1n3dBq6Xio3I6BGDPHdwOsJNPZCP37KyxpG3pPyOWdd8",
+            approvedTabName: "Approved Certificates",
+            logoImageFile: "logo.png",
+            founderSignatureImageFile: "",
+            coFounderSignatureImageFile: "",
+            founderLabel: "Founder: SURVICE MOKWENA",
+            coFounderLabel: "Co-Founder: MAPITSI MOENG"
+        };
+
+        let lastVerifiedCertificate = null;
+
+        // Apply Monthly Settings on Page Load
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("display-topic").textContent = MONTHLY_CONFIG.topicTitle;
+            document.getElementById("display-speaker").textContent = MONTHLY_CONFIG.speakerName;
+            document.getElementById("display-date").textContent = MONTHLY_CONFIG.sessionDate;
+            document.getElementById("display-time").textContent = MONTHLY_CONFIG.sessionTime;
+            document.getElementById("btn-rsvp").href = MONTHLY_CONFIG.googleCalendarRsvpLink;
+            document.getElementById("btn-certificate").href = MONTHLY_CONFIG.googleFormsCertificateLink;
+
+            document.getElementById("poster-fallback-topic").textContent = MONTHLY_CONFIG.topicTitle;
+            document.getElementById("poster-fallback-speaker").textContent = MONTHLY_CONFIG.speakerName;
+            document.getElementById("poster-fallback-date").textContent = MONTHLY_CONFIG.sessionDate;
+            document.getElementById("poster-fallback-time").textContent = MONTHLY_CONFIG.sessionTime;
+
+            const nextBadge = document.getElementById("next-webinar-badge");
+            const liveBar = document.getElementById("live-now-bar");
+            const liveBtn = document.getElementById("btn-live-meet");
+
+            if (MONTHLY_CONFIG.googleMeetLink && MONTHLY_CONFIG.googleMeetLink.trim() !== "") {
+                liveBtn.href = MONTHLY_CONFIG.googleMeetLink;
+                nextBadge.classList.add("hidden");
+                liveBar.classList.remove("hidden");
+            } else {
+                nextBadge.classList.remove("hidden");
+                liveBar.classList.add("hidden");
+            }
+
+            const posterContainer = document.getElementById("poster-container");
+            const imgEl = document.getElementById("display-poster-img");
+            const fallbackGraphic = document.getElementById("default-poster-graphic");
+
+            if (MONTHLY_CONFIG.posterImageFile && MONTHLY_CONFIG.posterImageFile.trim() !== "") {
+                imgEl.src = MONTHLY_CONFIG.posterImageFile;
+                imgEl.classList.remove("hidden");
+                fallbackGraphic.classList.add("hidden");
+                posterContainer.classList.remove("aspect-[4/5]");
+            } else {
+                imgEl.classList.add("hidden");
+                fallbackGraphic.classList.remove("hidden");
+                posterContainer.classList.add("aspect-[4/5]");
+            }
+
+            initArchiveCardBackgrounds();
+            initCountdown();
+            initScrollReveal();
+        });
+
+        /* ===================================================================
+           ARCHIVE CARD BACKGROUND IMAGE HANDLER
+        ==================================================================== */
+        function initArchiveCardBackgrounds() {
+            const archiveCards = document.querySelectorAll(".archive-card");
+            archiveCards.forEach((card) => {
+                const bgImg = card.getAttribute("data-bg-image");
+                const overlay = card.querySelector(".card-bg-overlay");
+                if (bgImg && bgImg.trim() !== "") {
+                    card.style.backgroundImage = `url('${bgImg.trim()}')`;
+                    if (overlay) overlay.classList.remove("hidden");
+                }
+            });
+        }
+
+        /* ===================================================================
+           LIVE COUNTDOWN TIMER
+        ==================================================================== */
+        function initCountdown() {
+            const targetTime = new Date(MONTHLY_CONFIG.sessionIsoDateTime).getTime();
+            const daysEl = document.getElementById("cd-days");
+            const hoursEl = document.getElementById("cd-hours");
+            const minsEl = document.getElementById("cd-mins");
+            const secsEl = document.getElementById("cd-secs");
+            const boxesEl = document.getElementById("countdown-boxes");
+
+            if (!daysEl || isNaN(targetTime)) return;
+
+            function updateTimer() {
+                const now = Date.now();
+                const diff = targetTime - now;
+
+                if (diff <= 0) {
+                    boxesEl.innerHTML = '<span class="px-3 py-1 rounded-lg bg-steam-lime/15 text-emerald-700 dark:text-steam-lime text-xs font-bold uppercase tracking-wider">Session Started</span>';
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((diff / (1000 * 60)) % 60);
+                const secs = Math.floor((diff / 1000) % 60);
+
+                daysEl.textContent = String(days).padStart(2, "0");
+                hoursEl.textContent = String(hours).padStart(2, "0");
+                minsEl.textContent = String(mins).padStart(2, "0");
+                secsEl.textContent = String(secs).padStart(2, "0");
+            }
+
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        }
+
+        /* ===================================================================
+           MULTI-PAGE VIEW SWITCHER (Home Page vs. Archive vs. Apply vs. Verify)
+        ==================================================================== */
+        function showPage(pageName, sectionId = null) {
+            closeDownloadModal();
+            const homeView = document.getElementById("page-home");
+            const archiveView = document.getElementById("page-archive");
+            const applyView = document.getElementById("page-apply");
+            const verifyView = document.getElementById("page-verify");
+            const speakersNavBtn = document.getElementById("nav-speakers-btn");
+            const archiveNavBtn = document.getElementById("nav-archive-btn");
+            const verifyNavBtn = document.getElementById("nav-verify-btn");
+
+            homeView.classList.add("hidden");
+            archiveView.classList.add("hidden");
+            applyView.classList.add("hidden");
+            verifyView.classList.add("hidden");
+            speakersNavBtn.classList.remove("bg-steam-coral", "text-white");
+            archiveNavBtn.classList.remove("text-steam-coral", "dark:text-steam-coral");
+            verifyNavBtn.classList.remove("text-steam-coral", "dark:text-steam-coral");
+
+            if (pageName === "apply") {
+                applyView.classList.remove("hidden");
+                speakersNavBtn.classList.add("bg-steam-coral", "text-white");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            } else if (pageName === "archive") {
+                archiveView.classList.remove("hidden");
+                archiveNavBtn.classList.add("text-steam-coral", "dark:text-steam-coral");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            } else if (pageName === "verify") {
+                verifyView.classList.remove("hidden");
+                verifyNavBtn.classList.add("text-steam-coral", "dark:text-steam-coral");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            } else {
+                homeView.classList.remove("hidden");
+
+                if (sectionId) {
+                    setTimeout(() => {
+                        const target = document.getElementById(sectionId);
+                        if (target) {
+                            target.scrollIntoView({ behavior: "smooth" });
+                        }
+                    }, 50);
+                } else {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+            }
+        }
+
+        /* ===================================================================
+           DARK / LIGHT MODE TOGGLE
+        ==================================================================== */
+        const themeToggleBtn = document.getElementById("theme-toggle");
+        themeToggleBtn.addEventListener("click", () => {
+            document.documentElement.classList.toggle("dark");
+        });
+
+        /* ===================================================================
+           MOBILE HAMBURGER MENU
+        ==================================================================== */
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const menuOpenIcon = document.getElementById("menu-open-icon");
+        const menuCloseIcon = document.getElementById("menu-close-icon");
+
+        mobileMenuBtn.addEventListener("click", () => {
+            const isHidden = mobileMenu.classList.contains("hidden");
+            if (isHidden) {
+                mobileMenu.classList.remove("hidden");
+                menuOpenIcon.classList.add("hidden");
+                menuCloseIcon.classList.remove("hidden");
+            } else {
+                closeMobileMenu();
+            }
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add("hidden");
+            menuOpenIcon.classList.remove("hidden");
+            menuCloseIcon.classList.add("hidden");
+        }
+
+        /* ===================================================================
+           CERTIFICATE VERIFICATION DIRECT GOOGLE SHEET SEARCH HANDLER
+        ==================================================================== */
+        async function handleCertificateSearch(event) {
+            event.preventDefault();
+            const queryInput = document.getElementById("search-query");
+            const query = queryInput ? queryInput.value.trim().toLowerCase() : "";
+            if (!query) return;
+
+            lastVerifiedCertificate = null;
+            closeDownloadModal();
+
+            const resultContainer = document.getElementById("verify-result-container");
+            const loadingEl = document.getElementById("verify-loading");
+            const successCard = document.getElementById("verify-success-card");
+            const errorCard = document.getElementById("verify-error-card");
+            const errorMsg = document.getElementById("verify-error-msg");
+
+            if (resultContainer) resultContainer.classList.remove("hidden");
+            if (loadingEl) loadingEl.classList.remove("hidden");
+            if (successCard) successCard.classList.add("hidden");
+            if (errorCard) errorCard.classList.add("hidden");
+
+            const sheetUrl = `https://docs.google.com/spreadsheets/d/${MONTHLY_CONFIG.googleSheetId}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(MONTHLY_CONFIG.approvedTabName)}`;
+
+            try {
+                const response = await fetch(sheetUrl);
+                const text = await response.text();
+                
+                // Strip Google's JSONP wrapper to parse clean JSON
+                const jsonString = text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1);
+                const jsonData = JSON.parse(jsonString);
+                const cols = jsonData.table.cols || [];
+                const rows = jsonData.table.rows || [];
+
+                // Automatically locate "Featured Speaker" column if added (defaults to Col I / index 8)
+                let speakerColIndex = cols.findIndex((c) => c && c.label && /featured\s*speaker|speaker/i.test(c.label));
+                if (speakerColIndex === -1) speakerColIndex = 8;
+
+                let match = null;
+
+                // Loop through rows: 
+                // Col A (0)=Timestamp, Col B (1)=Name, Col C (2)=Email, Col D (3)=Role, Col G (6)=CertID, Col H (7)=Topic, Col I (8)=Featured Speaker
+                for (let i = 0; i < rows.length; i++) {
+                    const cells = rows[i].c;
+                    if (!cells) continue;
+
+                    const rowEmail = cells[2] && cells[2].v ? String(cells[2].v).trim().toLowerCase() : "";
+                    const rowCertId = cells[6] && cells[6].v ? String(cells[6].v).trim().toLowerCase() : "";
+
+                    if (rowEmail === query || rowCertId === query) {
+                        let rawDate = cells[0] && (cells[0].f || cells[0].v) ? String(cells[0].f || cells[0].v) : MONTHLY_CONFIG.sessionDate;
+                        let rowTopic = cells[7] && cells[7].v ? String(cells[7].v) : MONTHLY_CONFIG.topicTitle;
+                        let rowSpeaker = (cells[speakerColIndex] && cells[speakerColIndex].v && String(cells[speakerColIndex].v).trim() !== "")
+                            ? String(cells[speakerColIndex].v).trim()
+                            : MONTHLY_CONFIG.speakerName;
+
+                        match = {
+                            email: cells[2] && cells[2].v ? String(cells[2].v) : "",
+                            name: cells[1] && cells[1].v ? String(cells[1].v) : "",
+                            role: cells[3] && cells[3].v ? String(cells[3].v) : "",
+                            session: rowTopic,
+                            speaker: rowSpeaker,
+                            date: rawDate,
+                            certId: cells[6] && cells[6].v ? String(cells[6].v) : ""
+                        };
+                        break;
+                    }
+                }
+
+                if (loadingEl) loadingEl.classList.add("hidden");
+
+                if (match) {
+                    lastVerifiedCertificate = match;
+                    document.getElementById("res-certid").textContent = match.certId;
+                    document.getElementById("res-name").textContent = match.name;
+                    document.getElementById("res-role").textContent = match.role;
+                    document.getElementById("res-session").textContent = match.session;
+                    document.getElementById("res-date").textContent = match.date;
+                    document.getElementById("res-email").textContent = match.email;
+
+                    if (successCard) successCard.classList.remove("hidden");
+                } else {
+                    if (errorMsg) errorMsg.textContent = "No matching approved certificate record was found for this ID or email. Please check your spelling and try again.";
+                    if (errorCard) errorCard.classList.remove("hidden");
+                }
+            } catch (err) {
+                if (loadingEl) loadingEl.classList.add("hidden");
+                if (errorMsg) errorMsg.textContent = "Connection error. Contact us for manual verification.";
+                if (errorCard) errorCard.classList.remove("hidden");
+            }
+        }
+
+        /* ===================================================================
+           STANDALONE DOWNLOAD & TRANSCRIPT OVERLAY MODAL CONTROLS
+        ==================================================================== */
+        function openDownloadModal() {
+            if (!lastVerifiedCertificate) return;
+            const modal = document.getElementById("certificate-download-modal");
+            const subtitle = document.getElementById("modal-credential-subtitle");
+            if (subtitle) {
+                subtitle.textContent = `${lastVerifiedCertificate.name} • ID: ${lastVerifiedCertificate.certId}`;
+            }
+            if (modal) {
+                modal.classList.remove("hidden");
+                document.body.classList.add("overflow-hidden");
+            }
+        }
+
+        function closeDownloadModal() {
+            const modal = document.getElementById("certificate-download-modal");
+            if (modal) {
+                modal.classList.add("hidden");
+                document.body.classList.remove("overflow-hidden");
+            }
+        }
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                closeDownloadModal();
+            }
+        });
+
+        /* ===================================================================
+           OFFICIAL ATTENDANCE TRANSCRIPT GENERATOR (PDF WITH LARGE LOGO HEADER)
+        ==================================================================== */
+        async function downloadVerifiedTranscript() {
+            if (!lastVerifiedCertificate) return;
+
+            const transcriptBtn = document.getElementById("download-transcript-btn");
+            const origHtml = transcriptBtn ? transcriptBtn.innerHTML : "";
+            if (transcriptBtn) {
+                transcriptBtn.disabled = true;
+                transcriptBtn.innerHTML = "<span>Generating Transcript PDF...</span>";
+            }
+
+            try {
+                const certId = lastVerifiedCertificate.certId || "N/A";
+                const participantName = lastVerifiedCertificate.name || "Verified Participant";
+                const role = lastVerifiedCertificate.role || "Attendee";
+                const email = lastVerifiedCertificate.email || "N/A";
+                const topic = lastVerifiedCertificate.session || MONTHLY_CONFIG.topicTitle;
+                const featuredSpeaker = lastVerifiedCertificate.speaker || MONTHLY_CONFIG.speakerName;
+                const sessionDate = lastVerifiedCertificate.date || MONTHLY_CONFIG.sessionDate;
+                const scheduledTime = MONTHLY_CONFIG.sessionTime;
+
+                // Portrait A4 high-resolution canvas (1240 x 1754 px)
+                const canvas = document.createElement("canvas");
+                canvas.width = 1240;
+                canvas.height = 1754;
+                const ctx = canvas.getContext("2d");
+
+                // Light document background matching institutional aesthetic
+                ctx.fillStyle = "#F7F7F5";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Outer & inner frames
+                ctx.strokeStyle = "#CBD5E1";
+                ctx.lineWidth = 2;
+                ctx.strokeRect(40, 40, canvas.width - 80, canvas.height - 80);
+
+                ctx.strokeStyle = "rgba(15, 61, 94, 0.25)";
+                ctx.lineWidth = 1;
+                ctx.strokeRect(54, 54, canvas.width - 108, canvas.height - 108);
+
+                // Top-left & bottom-right subtle brand corner accents
+                ctx.fillStyle = "#0F3D5E";
+                ctx.beginPath();
+                ctx.moveTo(40, 108);
+                ctx.lineTo(40, 40);
+                ctx.lineTo(108, 40);
+                ctx.lineTo(96, 54);
+                ctx.lineTo(54, 54);
+                ctx.lineTo(54, 96);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = "#0D8A8A";
+                ctx.beginPath();
+                ctx.moveTo(canvas.width - 40, canvas.height - 108);
+                ctx.lineTo(canvas.width - 40, canvas.height - 40);
+                ctx.lineTo(canvas.width - 108, canvas.height - 40);
+                ctx.lineTo(canvas.width - 96, canvas.height - 54);
+                ctx.lineTo(canvas.width - 54, canvas.height - 54);
+                ctx.lineTo(canvas.width - 54, canvas.height - 96);
+                ctx.closePath();
+                ctx.fill();
+
+                // Header Logo — Larger than on the Certificate (540x215 max vs. 390x155 on Certificate)
+                let currentY = 85;
+                const logoImg = await loadImageSafe(MONTHLY_CONFIG.logoImageFile || "logo.png");
+                if (logoImg) {
+                    const maxW = 540;
+                    const maxH = 215;
+                    const scale = Math.min(maxW / logoImg.width, maxH / logoImg.height);
+                    const drawW = logoImg.width * scale;
+                    const drawH = logoImg.height * scale;
+                    ctx.drawImage(logoImg, (canvas.width - drawW) / 2, currentY, drawW, drawH);
+                    currentY += drawH + 34;
+                } else {
+                    currentY += 40;
+                }
+
+                // Document Title & Subtitle
+                ctx.textAlign = "center";
+                ctx.fillStyle = "#0F172A";
+                ctx.font = "bold 42px 'Playfair Display', Georgia, serif";
+                ctx.fillText("Official Transcript", canvas.width / 2, currentY);
+                currentY += 36;
+
+                ctx.fillStyle = "#475569";
+                ctx.font = "600 20px Inter, sans-serif";
+                ctx.fillText("Academic & Community Forum — Verified Credential Record", canvas.width / 2, currentY);
+                currentY += 34;
+
+                // Divider line under header
+                const marginX = 110;
+                const contentW = canvas.width - marginX * 2;
+                ctx.strokeStyle = "#0F3D5E";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(marginX, currentY);
+                ctx.lineTo(canvas.width - marginX, currentY);
+                ctx.stroke();
+                currentY += 58;
+
+                // Helper to render structured transcript sections cleanly
+                function drawTranscriptSection(title, rows) {
+                    ctx.textAlign = "left";
+                    ctx.fillStyle = "#0F3D5E";
+                    ctx.font = "700 21px Inter, sans-serif";
+                    ctx.fillText(title, marginX, currentY);
+                    currentY += 16;
+
+                    ctx.strokeStyle = "#CBD5E1";
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(marginX, currentY);
+                    ctx.lineTo(canvas.width - marginX, currentY);
+                    ctx.stroke();
+                    currentY += 38;
+
+                    const labelColW = 300;
+                    const valueX = marginX + labelColW;
+                    const valueMaxW = contentW - labelColW;
+
+                    rows.forEach(([label, value, isHighlight]) => {
+                        ctx.textAlign = "left";
+                        ctx.fillStyle = "#475569";
+                        ctx.font = "600 20px Inter, sans-serif";
+                        ctx.fillText(label, marginX, currentY);
+
+                        ctx.fillStyle = isHighlight ? "#0F766E" : "#0F172A";
+                        ctx.font = isHighlight ? "700 20px Inter, sans-serif" : "500 20px Inter, sans-serif";
+
+                        // Wrap multi-line values (such as long Webinar Topics)
+                        const words = String(value).split(" ");
+                        let line = "";
+                        let lineY = currentY;
+                        for (let i = 0; i < words.length; i++) {
+                            const testLine = line + words[i] + " ";
+                            if (ctx.measureText(testLine).width > valueMaxW && i > 0) {
+                                ctx.fillText(line.trim(), valueX, lineY);
+                                line = words[i] + " ";
+                                lineY += 30;
+                            } else {
+                                line = testLine;
+                            }
+                        }
+                        ctx.fillText(line.trim(), valueX, lineY);
+                        currentY = lineY + 42;
+                    });
+
+                    currentY += 22;
+                }
+
+                // Section 1: Credential & Participant Details
+                drawTranscriptSection("CREDENTIAL & PARTICIPANT DETAILS", [
+                    ["Certificate ID", certId, true],
+                    ["Participant Name", participantName, false],
+                    ["Role", role, false],
+                    ["Registered Email", email, false],
+                    ["Verification Status", "Verified Approved Record", true]
+                ]);
+
+                // Section 2: Session Details
+                drawTranscriptSection("SESSION DETAILS", [
+                    ["Organization", "The Steam Webinars", false],
+                    ["Session Format", "Monthly 1-Hour Interdisciplinary Session", false],
+                    ["Webinar Topic", topic, false],
+                    ["Featured Presenter", featuredSpeaker, false],
+                    ["Session Date", sessionDate, false],
+                    ["Scheduled Time", scheduledTime, false]
+                ]);
+
+                // Section 3: Endorsement
+                drawTranscriptSection("ENDORSEMENT", [
+                    ["Co-Founders", "Mr. Survice Mokwena & Ms. Mapitsi Moeng", false],
+                    ["Contact Email", "thesteamwebinars@gmail.com", false],
+                    ["Current Website", "thesteamwebinars.netlify.app", false]
+                ]);
+
+                // Bottom Institutional Footer Note
+                ctx.textAlign = "center";
+                ctx.fillStyle = "#64748B";
+                ctx.font = "italic 17px Inter, sans-serif";
+                ctx.fillText(
+                    "Official academic & community attendance record issued by The Steam Webinars.",
+                    canvas.width / 2,
+                    canvas.height - 92
+                );
+
+                const safeName = participantName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+                const baseFilename = `Steam-Webinar-Transcript-${certId !== "N/A" ? certId : safeName || "attendee"}`;
+                const imgDataUrl = canvas.toDataURL("image/png");
+
+                if (window.jspdf && window.jspdf.jsPDF) {
+                    const { jsPDF } = window.jspdf;
+                    const pdf = new jsPDF({
+                        orientation: "portrait",
+                        unit: "mm",
+                        format: "a4"
+                    });
+                    const pageWidth = pdf.internal.pageSize.getWidth();
+                    const pageHeight = pdf.internal.pageSize.getHeight();
+                    pdf.addImage(imgDataUrl, "PNG", 0, 0, pageWidth, pageHeight);
+                    pdf.save(`${baseFilename}.pdf`);
+                    showToast("Attendance transcript downloaded as PDF!");
+                } else {
+                    const link = document.createElement("a");
+                    link.download = `${baseFilename}.png`;
+                    link.href = imgDataUrl;
+                    link.click();
+                    showToast("Attendance transcript downloaded!");
+                }
+            } finally {
+                if (transcriptBtn) {
+                    transcriptBtn.disabled = false;
+                    transcriptBtn.innerHTML = origHtml;
+                }
+            }
+        }
+
+        /* ===================================================================
+           CERTIFICATE GENERATOR (MATCHES APPROVED DOCUMENT TEMPLATE)
+        ==================================================================== */
+        function loadImageSafe(src) {
+            return new Promise((resolve) => {
+                if (!src || !src.trim()) return resolve(null);
+                const img = new Image();
+                img.crossOrigin = "anonymous";
+                img.onload = () => resolve(img);
+                img.onerror = () => resolve(null);
+                img.src = src.trim();
+            });
+        }
+
+        function drawCertificateBorderDesign(ctx, width, height) {
+            // Outer clean frame
+            ctx.strokeStyle = "#CBD5E1";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(24, 24, width - 48, height - 48);
+
+            // Subtle inner hairline frame with brand tint
+            ctx.strokeStyle = "rgba(15, 61, 94, 0.25)";
+            ctx.lineWidth = 1;
+            ctx.strokeRect(36, 36, width - 72, height - 72);
+
+            // Top-left geometric corner accent
+            ctx.fillStyle = "#0F3D5E";
+            ctx.beginPath();
+            ctx.moveTo(24, 86);
+            ctx.lineTo(24, 24);
+            ctx.lineTo(86, 24);
+            ctx.lineTo(74, 36);
+            ctx.lineTo(36, 36);
+            ctx.lineTo(36, 74);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = "#0D8A8A";
+            ctx.beginPath();
+            ctx.moveTo(24, 106);
+            ctx.lineTo(34, 96);
+            ctx.lineTo(34, 34);
+            ctx.lineTo(96, 34);
+            ctx.lineTo(106, 24);
+            ctx.lineTo(24, 24);
+            ctx.closePath();
+            ctx.fill();
+
+            // Top-right subtle corner bracket
+            ctx.strokeStyle = "#0F3D5E";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(width - 74, 36);
+            ctx.lineTo(width - 36, 36);
+            ctx.lineTo(width - 36, 74);
+            ctx.stroke();
+
+            // Bottom-left subtle corner bracket
+            ctx.beginPath();
+            ctx.moveTo(36, height - 74);
+            ctx.lineTo(36, height - 36);
+            ctx.lineTo(74, height - 36);
+            ctx.stroke();
+
+            // Bottom-right geometric corner accent
+            ctx.fillStyle = "#0F3D5E";
+            ctx.beginPath();
+            ctx.moveTo(width - 24, height - 86);
+            ctx.lineTo(width - 24, height - 24);
+            ctx.lineTo(width - 86, height - 24);
+            ctx.lineTo(width - 74, height - 36);
+            ctx.lineTo(width - 36, height - 36);
+            ctx.lineTo(width - 36, height - 74);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = "#0D8A8A";
+            ctx.beginPath();
+            ctx.moveTo(width - 24, height - 106);
+            ctx.lineTo(width - 34, height - 96);
+            ctx.lineTo(width - 34, height - 34);
+            ctx.lineTo(width - 96, height - 34);
+            ctx.lineTo(width - 106, height - 24);
+            ctx.lineTo(width - 24, height - 24);
+            ctx.closePath();
+            ctx.fill();
+
+            // Subtle mid-border diamond ornaments on left and right edges
+            ctx.fillStyle = "#0D8A8A";
+            [36, width - 36].forEach((cx) => {
+                const cy = height / 2;
+                ctx.beginPath();
+                ctx.moveTo(cx, cy - 6);
+                ctx.lineTo(cx + 6, cy);
+                ctx.lineTo(cx, cy + 6);
+                ctx.lineTo(cx - 6, cy);
+                ctx.closePath();
+                ctx.fill();
+            });
+        }
+
+        function drawMatchedSignature(ctx, text, centerX, baselineY) {
+            ctx.save();
+            ctx.fillStyle = "#111827";
+            ctx.font = "italic 34px 'Playfair Display', Georgia, serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "alphabetic";
+            ctx.fillText(text, centerX, baselineY);
+            ctx.restore();
+        }
+
+        async function downloadVerifiedCertificate(format = "png") {
+            if (!lastVerifiedCertificate) return;
+
+            const pdfBtn = document.getElementById("download-pdf-btn");
+            const pngBtn = document.getElementById("download-png-btn");
+            const origPdfHtml = pdfBtn ? pdfBtn.innerHTML : "";
+            const origPngHtml = pngBtn ? pngBtn.innerHTML : "";
+
+            if (pdfBtn) pdfBtn.disabled = true;
+            if (pngBtn) pngBtn.disabled = true;
+            if (format === "pdf" && pdfBtn) pdfBtn.innerHTML = "<span>Generating PDF...</span>";
+            if (format === "png" && pngBtn) pngBtn.innerHTML = "<span>Generating PNG...</span>";
+
+            try {
+                // Standard A4-proportioned landscape canvas (1240 x 877 px)
+                const canvas = document.createElement("canvas");
+                canvas.width = 1240;
+                canvas.height = 877;
+                const ctx = canvas.getContext("2d");
+
+                // Light document background
+                ctx.fillStyle = "#F7F7F5";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Clean border design with corner accents
+                drawCertificateBorderDesign(ctx, canvas.width, canvas.height);
+
+                // Attach original logo as-is, enlarged cleanly at top center
+                const logoImg = await loadImageSafe(MONTHLY_CONFIG.logoImageFile || "logo.png");
+                if (logoImg) {
+                    const maxW = 390;
+                    const maxH = 155;
+                    const scale = Math.min(maxW / logoImg.width, maxH / logoImg.height);
+                    const drawW = logoImg.width * scale;
+                    const drawH = logoImg.height * scale;
+                    ctx.drawImage(logoImg, (canvas.width - drawW) / 2, 52, drawW, drawH);
+                }
+
+                // Balanced medium-scale document typography with generous vertical breathing room
+                ctx.textAlign = "center";
+
+                ctx.fillStyle = "#0F172A";
+                ctx.font = "bold 44px 'Playfair Display', Georgia, serif";
+                ctx.fillText("Certificate of Attendance", canvas.width / 2, 262);
+
+                ctx.fillStyle = "#334155";
+                ctx.font = "22px Inter, sans-serif";
+                ctx.fillText("This is to certify that", canvas.width / 2, 318);
+
+                const participantName = lastVerifiedCertificate.name || "Verified Participant";
+                ctx.fillStyle = "#0F172A";
+                ctx.font = "bold 38px 'Playfair Display', Georgia, serif";
+                ctx.fillText(participantName, canvas.width / 2, 376);
+
+                ctx.fillStyle = "#334155";
+                ctx.font = "21px Inter, sans-serif";
+                ctx.fillText("participated in the webinar session:", canvas.width / 2, 430);
+
+                const topicText = lastVerifiedCertificate.session || MONTHLY_CONFIG.topicTitle;
+                ctx.fillStyle = "#0F172A";
+                ctx.font = "bold 27px 'Playfair Display', Georgia, serif";
+                const lastTopicLineY = wrapCanvasText(ctx, topicText, canvas.width / 2, 480, 960, 36);
+
+                // Well-spaced date below topic
+                const certDate = lastVerifiedCertificate.date || MONTHLY_CONFIG.sessionDate;
+                ctx.fillStyle = "#334155";
+                ctx.font = "21px Inter, sans-serif";
+                const dateY = lastTopicLineY + 46;
+                ctx.fillText(certDate, canvas.width / 2, dateY);
+
+                // Certificate ID
+                const certId = lastVerifiedCertificate.certId || "";
+                if (certId) {
+                    ctx.fillStyle = "#475569";
+                    ctx.font = "18px Inter, sans-serif";
+                    ctx.fillText(`Certificate ID: ${certId}`, canvas.width / 2, dateY + 38);
+                }
+
+                // Two signature blocks: Founder (Survice Mokwena) & Co-Founder (Mapitsi Moeng)
+                const leftX = canvas.width * 0.3;
+                const rightX = canvas.width * 0.7;
+                const lineY = 740;
+                const lineHalfWidth = 175;
+
+                const founderSigImg = await loadImageSafe(MONTHLY_CONFIG.founderSignatureImageFile);
+                if (founderSigImg) {
+                    const scale = Math.min(240 / founderSigImg.width, 72 / founderSigImg.height);
+                    const w = founderSigImg.width * scale;
+                    const h = founderSigImg.height * scale;
+                    ctx.drawImage(founderSigImg, leftX - w / 2, lineY - h - 8, w, h);
+                } else {
+                    drawMatchedSignature(ctx, "Survice Mokwena", leftX, lineY - 14);
+                }
+
+                const coFounderSigImg = await loadImageSafe(MONTHLY_CONFIG.coFounderSignatureImageFile);
+                if (coFounderSigImg) {
+                    const scale = Math.min(240 / coFounderSigImg.width, 72 / coFounderSigImg.height);
+                    const w = coFounderSigImg.width * scale;
+                    const h = coFounderSigImg.height * scale;
+                    ctx.drawImage(coFounderSigImg, rightX - w / 2, lineY - h - 8, w, h);
+                } else {
+                    drawMatchedSignature(ctx, "Mapitsi Moeng", rightX, lineY - 14);
+                }
+
+                ctx.strokeStyle = "#475569";
+                ctx.lineWidth = 1.75;
+
+                ctx.beginPath();
+                ctx.moveTo(leftX - lineHalfWidth, lineY);
+                ctx.lineTo(leftX + lineHalfWidth, lineY);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.moveTo(rightX - lineHalfWidth, lineY);
+                ctx.lineTo(rightX + lineHalfWidth, lineY);
+                ctx.stroke();
+
+                ctx.fillStyle = "#0F172A";
+                ctx.font = "600 16px Inter, sans-serif";
+                ctx.fillText(MONTHLY_CONFIG.founderLabel || "FOUNDER", leftX, lineY + 28);
+                ctx.fillText(MONTHLY_CONFIG.coFounderLabel || "CO-FOUNDER", rightX, lineY + 28);
+
+                const safeName = participantName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+                const baseFilename = `Steam-Webinar-Certificate-${certId || safeName || "attendee"}`;
+                const imgDataUrl = canvas.toDataURL("image/png");
+
+                if (format === "pdf" && window.jspdf && window.jspdf.jsPDF) {
+                    const { jsPDF } = window.jspdf;
+                    const pdf = new jsPDF({
+                        orientation: "landscape",
+                        unit: "mm",
+                        format: "a4"
+                    });
+                    const pageWidth = pdf.internal.pageSize.getWidth();
+                    const pageHeight = pdf.internal.pageSize.getHeight();
+                    pdf.addImage(imgDataUrl, "PNG", 0, 0, pageWidth, pageHeight);
+                    pdf.save(`${baseFilename}.pdf`);
+                    showToast("Certificate downloaded as PDF!");
+                } else {
+                    const link = document.createElement("a");
+                    link.download = `${baseFilename}.png`;
+                    link.href = imgDataUrl;
+                    link.click();
+                    showToast("Certificate downloaded as PNG!");
+                }
+            } finally {
+                if (pdfBtn) {
+                    pdfBtn.disabled = false;
+                    pdfBtn.innerHTML = origPdfHtml;
+                }
+                if (pngBtn) {
+                    pngBtn.disabled = false;
+                    pngBtn.innerHTML = origPngHtml;
+                }
+            }
+        }
+
+        function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(" ");
+            let line = "";
+            let currentY = y;
+
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + " ";
+                const metrics = ctx.measureText(testLine);
+                if (metrics.width > maxWidth && n > 0) {
+                    ctx.fillText(line.trim(), x, currentY);
+                    line = words[n] + " ";
+                    currentY += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            ctx.fillText(line.trim(), x, currentY);
+            return currentY;
+        }
+        
+        /* ===================================================================
+           SPEAKER APPLICATION FORM SUBMISSION (Sends to thesteamwebinars@gmail.com)
+        ==================================================================== */
+        function handleSpeakerSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("applicant-name").value.trim();
+            const email = document.getElementById("applicant-email").value.trim();
+            const affiliation = document.getElementById("applicant-affiliation").value.trim() || "Not specified";
+            const topic = document.getElementById("applicant-topic").value.trim();
+            const abstract = document.getElementById("applicant-abstract").value.trim();
+            const month = document.getElementById("applicant-month").value;
+
+            const subject = encodeURIComponent(`Speaker Proposal: ${topic} — ${name}`);
+            const body = encodeURIComponent(
+                `Hello The Steam Webinars Organizing Team,\n\n` +
+                `I would like to submit a speaker proposal for an upcoming monthly session:\n\n` +
+                `• Full Name & Title: ${name}\n` +
+                `• Email Address: ${email}\n` +
+                `• Affiliation: ${affiliation}\n` +
+                `• Proposed Topic: ${topic}\n` +
+                `• Preferred Month: ${month}\n\n` +
+                `Session Abstract / Overview:\n${abstract}\n\n` +
+                `Kind regards,\n${name}`
+            );
+
+            const mailtoUrl = `mailto:thesteamwebinars@gmail.com?subject=${subject}&body=${body}`;
+
+            document.getElementById("manual-mailto-link").href = mailtoUrl;
+            document.getElementById("application-receipt").classList.remove("hidden");
+            showToast("Opening email client with your speaker proposal...");
+
+            window.location.href = mailtoUrl;
+        }
+
+        function resetSpeakerForm() {
+            document.getElementById("speaker-form").reset();
+            document.getElementById("application-receipt").classList.add("hidden");
+        }
+
+        /* ===================================================================
+           CLIPBOARD HELPER & TOAST NOTIFICATION
+        ==================================================================== */
+        function copyContactEmail(emailText) {
+            const tempInput = document.createElement("input");
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            showToast(`Email copied: ${emailText}`);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toast-notification");
+            const toastMsg = document.getElementById("toast-message");
+            toastMsg.textContent = message;
+            toast.classList.remove("translate-y-20", "opacity-0");
+            setTimeout(() => {
+                toast.classList.add("translate-y-20", "opacity-0");
+            }, 3000);
+        }
+
+        /* ===================================================================
+           SMOOTH SCROLL REVEAL ANIMATION
+        ==================================================================== */
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            reveals.forEach((el) => observer.observe(el));
+        }
+    </script>
+</body>
+</html>
